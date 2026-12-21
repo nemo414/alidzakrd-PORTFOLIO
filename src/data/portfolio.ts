@@ -1,0 +1,802 @@
+export type Locale = 'en' | 'id';
+
+export type NodeId =
+  | 'profile'
+  | 'experience'
+  | 'projects'
+  | 'research'
+  | 'contact';
+
+export type CameraStopId = 'overview' | NodeId | 'finale';
+
+export type ProjectDomain = 'all' | 'quant' | 'data-science' | 'software';
+
+export interface LocalizedText {
+  en: string;
+  id: string;
+}
+
+export interface ProjectItem {
+  slug: string;
+  caseCode: string;
+  title: string;
+  subtitle: LocalizedText;
+  year: string;
+  featured: boolean;
+  featuredRank?: number;
+  domains: Exclude<ProjectDomain, 'all'>[];
+  primaryLanguage: string;
+  stack: string[];
+  repoUrl: string;
+  summary: LocalizedText;
+  problem: LocalizedText;
+  architecture: {
+    en: string[];
+    id: string[];
+  };
+  highlights: {
+    en: string[];
+    id: string[];
+  };
+  badgeLabel: LocalizedText;
+}
+
+export interface ExperienceItem {
+  id: string;
+  code: string;
+  kind: 'internship' | 'education' | 'competition';
+  title: LocalizedText;
+  organization: string;
+  subdivision?: LocalizedText;
+  period: LocalizedText;
+  location: string;
+  summary: LocalizedText;
+  bullets: {
+    en: string[];
+    id: string[];
+  };
+  tags: string[];
+}
+
+export interface PublicationItem {
+  id: string;
+  code: string;
+  year: string;
+  venue: string;
+  title: string;
+  roleNote: LocalizedText;
+  summary: LocalizedText;
+  stack: string[];
+  relatedProjectSlug?: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: LocalizedText;
+  code: string;
+  skills: string[];
+}
+
+export const IDENTITY = {
+  fullName: 'Muhammad Ali Dzaki Arridho',
+  shortName: 'Ali Dzaki',
+  handle: 'nemo414',
+  codeforcesHandle: 'alidzakrd',
+  email: 'alidzaki20@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/alidzaki',
+  githubUrl: 'https://github.com/nemo414',
+  codeforcesUrl: 'https://codeforces.com/profile/alidzakrd',
+  location: 'Palembang, Indonesia',
+  roles: {
+    en: 'Software Developer · Data Science · Quant Developer',
+    id: 'Software Developer · Data Science · Quant Developer',
+  },
+  institution: {
+    en: 'Information Systems (Semester 5), Faculty of Computer Science, Universitas Sriwijaya (UNSRI)',
+    id: 'Sistem Informasi (Semester 5), Fakultas Ilmu Komputer, Universitas Sriwijaya (UNSRI)',
+  },
+  availability: {
+    en: 'Open for Internships, Full-Time & Select Projects',
+    id: 'Terbuka untuk Peluang Kerja & Kolaborasi Proyek',
+  },
+  bio: {
+    en: [
+      'Information Systems undergraduate at Universitas Sriwijaya working at the intersection of deterministic software engineering, applied data science, and quantitative systems.',
+      'I enjoy building systems where mathematical models meet clean engineering — from low-latency limit order books in Go and Monte Carlo Bayesian simulations to AI-assisted forecasting information systems.',
+      'Currently gaining hands-on industry experience as a System Analyst Intern at PT PLN (Persero) UID S2JB Palembang inside the Distribution System Planning subdivision.',
+    ],
+    id: [
+      'Mahasiswa Sistem Informasi Universitas Sriwijaya yang bergerak di persimpangan rekayasa perangkat lunak deterministik, data science terapan, dan sistem kuantitatif.',
+      'Saya senang membangun sistem tempat model matematika bertemu rekayasa yang rapi — mulai dari limit order book berlatensi rendah dengan Go dan simulasi Bayesian Monte Carlo hingga sistem informasi forecasting berbasis AI.',
+      'Saat ini sedang menjalani magang sebagai System Analyst di PT PLN (Persero) UID S2JB Palembang pada Divisi Distribusi, Subdivisi Rencana Sistem Distribusi.',
+    ],
+  },
+  focusPillars: [
+    {
+      code: '01',
+      title: { en: 'Software Engineering', id: 'Software Engineering' },
+      desc: {
+        en: 'Full-stack web platforms (Next.js, TypeScript, MySQL), Go daemons, binary IPC protocols, and native Android apps.',
+        id: 'Platform web full-stack (Next.js, TypeScript, MySQL), daemon Go, protokol IPC biner, dan aplikasi Android native.',
+      },
+    },
+    {
+      code: '02',
+      title: { en: 'Data Science & ML', id: 'Data Science & ML' },
+      desc: {
+        en: 'Demand forecasting (XGBoost, Holt-Winters), Bayesian inference, statistical diagnostics, and computer vision HUDs.',
+        id: 'Forecasting permintaan (XGBoost, Holt-Winters), inferensi Bayesian, diagnostik statistik, dan computer vision HUD.',
+      },
+    },
+    {
+      code: '03',
+      title: { en: 'Quant & Systems', id: 'Quant & Systems' },
+      desc: {
+        en: 'Deterministic HFT backtesting engines, market-making simulators, game-theoretic modeling, and constant-product AMMs.',
+        id: 'Mesin backtesting HFT deterministik, simulator market-making, pemodelan game theory, dan constant-product AMM.',
+      },
+    },
+  ],
+} as const;
+
+export const EXPERIENCES: ExperienceItem[] = [
+  {
+    id: 'pln-intern',
+    code: 'LOG-01',
+    kind: 'internship',
+    title: {
+      en: 'System Analyst Intern',
+      id: 'System Analyst Intern',
+    },
+    organization: 'PT PLN (Persero) UID S2JB Palembang',
+    subdivision: {
+      en: 'Distribution Division — Distribution System Planning Subdivision',
+      id: 'Divisi Distribusi — Subdivisi Rencana Sistem Distribusi',
+    },
+    period: {
+      en: 'Current · Active Internship',
+      id: 'Saat Ini · Magang Aktif',
+    },
+    location: 'Palembang, South Sumatra',
+    summary: {
+      en: 'Supporting system analysis workflows for regional electricity distribution planning within the Distribution Division.',
+      id: 'Mendukung alur kerja analisis sistem untuk perencanaan sistem distribusi kelistrikan regional pada Divisi Distribusi.',
+    },
+    bullets: {
+      en: [
+        'Translating operational planning requirements into structured system specifications and traceable data flows.',
+        'Analyzing existing distribution planning processes and identifying opportunities for cleaner reporting and workflow standardization.',
+        'Collaborating with engineers and planning analysts inside the Rencana Sistem Distribusi subdivision.',
+      ],
+      id: [
+        'Menerjemahkan kebutuhan perencanaan operasional menjadi spesifikasi sistem terstruktur dan alur data yang dapat ditelusuri.',
+        'Menganalisis proses perencanaan sistem distribusi yang berjalan untuk mengidentifikasi peluang standardisasi alur kerja dan pelaporan.',
+        'Berkolaborasi langsung bersama tim engineer dan analis pada Subdivisi Rencana Sistem Distribusi.',
+      ],
+    },
+    tags: ['System Analysis', 'Distribution Planning', 'Process Modeling', 'Data Flows'],
+  },
+  {
+    id: 'unsri-is',
+    code: 'LOG-02',
+    kind: 'education',
+    title: {
+      en: 'B.Sc. in Information Systems (Semester 5)',
+      id: 'S1 Sistem Informasi (Semester 5)',
+    },
+    organization: 'Universitas Sriwijaya (UNSRI)',
+    subdivision: {
+      en: 'Faculty of Computer Science (FASILKOM)',
+      id: 'Fakultas Ilmu Komputer (FASILKOM)',
+    },
+    period: {
+      en: '2024 — Present · Semester 5',
+      id: '2024 — Sekarang · Semester 5',
+    },
+    location: 'Palembang, Indonesia',
+    summary: {
+      en: 'Undergraduate focus spanning software architecture, database systems, statistical modeling, and AI-enabled management information systems.',
+      id: 'Fokus studi mencakup arsitektur perangkat lunak, sistem basis data, pemodelan statistik, serta sistem informasi manajemen berbasis AI.',
+    },
+    bullets: {
+      en: [
+        'Authored two peer-reviewed 2026 journal publications in Simtek and Infomatek covering AI forecasting and SME web information systems.',
+        'Independent research and engineering across Go limit order books, Monte Carlo Bayesian simulation, and Solidity AMMs.',
+      ],
+      id: [
+        'Menghasilkan dua publikasi jurnal ilmiah tahun 2026 di Simtek dan Infomatek terkait forecasting AI dan sistem informasi web UMKM.',
+        'Mengembangkan riset dan proyek mandiri seputar limit order book berbasis Go, simulasi Bayesian Monte Carlo, dan AMM Solidity.',
+      ],
+    },
+    tags: ['Information Systems', 'Databases', 'Software Architecture', 'Applied AI'],
+  },
+  {
+    id: 'uec-logika-ui',
+    code: 'LOG-03',
+    kind: 'competition',
+    title: {
+      en: 'Adaptive Tax Audit Research & Simulation',
+      id: 'Riset & Simulasi Audit Pajak Adaptif',
+    },
+    organization: 'UEC LOGIKA UI 2026',
+    subdivision: {
+      en: 'Essay Supporting Simulation Codebase',
+      id: 'Kode Simulasi Pendukung Esai',
+    },
+    period: {
+      en: '2026',
+      id: '2026',
+    },
+    location: 'Indonesia',
+    summary: {
+      en: 'Developed a reproducible Monte Carlo simulation engine backing the essay on integrating Benford’s Law and Game Theory in adaptive tax audits.',
+      id: 'Membangun mesin simulasi Monte Carlo yang dapat direproduksi untuk mendukung esai integrasi Hukum Benford dan Game Theory dalam audit pajak adaptif.',
+    },
+    bullets: {
+      en: [
+        'Modeled multi-period taxpayer inspection games with Bayesian belief updating under constrained audit budgets.',
+        'Built automated export pipelines generating structured CSV tables and 7 diagnostic PNG figures from a single JSON experiment snapshot.',
+      ],
+      id: [
+        'Memodelkan permainan inspeksi pajak multi-periode dengan pembaruan keyakinan Bayes di bawah batas anggaran audit.',
+        'Membangun pipeline ekspor otomatis yang menghasilkan tabel CSV dan 7 grafik diagnostik PNG dari satu snapshot JSON eksperimen.',
+      ],
+    },
+    tags: ['Game Theory', "Benford's Law", 'Monte Carlo', 'Bayesian Updating'],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    slug: 'hftbacktest-baseline',
+    caseCode: 'FILE-01',
+    title: 'hftbacktest-baseline',
+    subtitle: {
+      en: 'Deterministic HFT Limit Order Book & Backtesting Engine',
+      id: 'Mesin Backtesting & Limit Order Book HFT Deterministik',
+    },
+    year: '2026',
+    featured: true,
+    featuredRank: 1,
+    domains: ['quant', 'software'],
+    primaryLanguage: 'Go',
+    stack: ['Go', 'Python', 'TCP Binary IPC', 'Limit Order Book', 'Bitmap Index'],
+    repoUrl: 'https://github.com/nemo414/hftbacktest-baseline',
+    badgeLabel: {
+      en: 'FEATURED // 01',
+      id: 'UNGGULAN // 01',
+    },
+    summary: {
+      en: 'A deterministic HFT backtesting baseline that strictly isolates the hot matching path in Go from strategy generation and PnL analytics in Python.',
+      id: 'Baseline backtesting HFT deterministik yang memisahkan jalur panas matching engine di Go dari strategi dan analitik PnL di Python.',
+    },
+    problem: {
+      en: 'High-frequency simulations often lose determinism and incur garbage-collection jitter when order matching, networking, and strategy analytics share one runtime.',
+      id: 'Simulasi frekuensi tinggi sering kehilangan determinisme dan terkena jitter garbage collection ketika matching, transport, dan analitik strategi bercampur dalam satu runtime.',
+    },
+    architecture: {
+      en: [
+        'Price-ladder array mapping priceTicks directly to indices (priceTicks - minPriceTicks) for deterministic memory locality.',
+        'Hash map orderID -> *Order paired with doubly linked FIFO price levels for O(1) add, head removal, and cancel.',
+        'Hierarchical bitmap index tracking active price levels; best bid/ask lookup runs in bounded log_64(range) word steps.',
+        'Intrusive Order structs with sync.Pool, bounded single-writer goroutine inbox, and fixed-size 26/34-byte binary TCP IPC frames linked to a Python market-maker simulator.',
+      ],
+      id: [
+        'Array price-ladder yang memetakan priceTicks langsung ke indeks (priceTicks - minPriceTicks) untuk lokalitas memori yang deterministik.',
+        'Hash map orderID -> *Order dengan doubly linked list FIFO per level harga agar add, remove head, dan cancel berjalan O(1).',
+        'Bitmap bertingkat untuk melacak harga aktif; pencarian best bid/ask hanya menyentuh log_64(range) word.',
+        'Struct Order intrusif dengan sync.Pool, single-writer goroutine dengan bounded inbox, serta frame TCP biner fixed-size 26/34 byte yang terhubung ke simulator market maker Python.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Clean hot-path separation between matching daemon (cmd/hftd) and Python PnL harness (strategy_pump.py).',
+        'Practical O(1) data-structure design engineered specifically for deterministic replay.',
+      ],
+      id: [
+        'Pemisahan bersih antara daemon matching (cmd/hftd) dan harness PnL Python (strategy_pump.py).',
+        'Desain struktur data O(1) praktis untuk replay simulasi yang konsisten.',
+      ],
+    },
+  },
+  {
+    slug: 'simulasi-audit-benford',
+    caseCode: 'FILE-02',
+    title: 'simulasi-audit-benford',
+    subtitle: {
+      en: "Monte Carlo Tax Audit Simulator (Benford's Law & Game Theory)",
+      id: 'Simulasi Audit Pajak Monte Carlo (Hukum Benford & Game Theory)',
+    },
+    year: '2026',
+    featured: true,
+    featuredRank: 2,
+    domains: ['data-science', 'quant'],
+    primaryLanguage: 'Python',
+    stack: ['Python', 'NumPy', 'SciPy', 'Matplotlib', 'Monte Carlo', 'Bayes'],
+    repoUrl: 'https://github.com/nemo414/simulasi-audit-benford',
+    badgeLabel: {
+      en: 'FEATURED // 02',
+      id: 'UNGGULAN // 02',
+    },
+    summary: {
+      en: 'Monte Carlo adaptive audit simulation combining Benford’s Law anomalies, inspection-game incentives, audit budget allocation, and Bayesian belief updates on synthetic data.',
+      id: 'Simulasi Monte Carlo pemeriksaan pajak adaptif yang menggabungkan Hukum Benford, inspection game, alokasi anggaran audit, dan pembaruan Bayes pada data sintetis.',
+    },
+    problem: {
+      en: 'Static audit targeting under constrained budgets allows strategic non-compliance to adapt; policymakers need reproducible comparisons of adaptive prioritization rules.',
+      id: 'Target audit statis di bawah keterbatasan anggaran rentan dihindari secara strategis; diperlukan perbandingan yang dapat direproduksi untuk strategi prioritas adaptif.',
+    },
+    architecture: {
+      en: [
+        'Multi-period synthetic simulation loop running strategy comparisons, learning trajectories, and deterrence assumptions.',
+        'Shared JSON experiment snapshot ensuring identical underlying values across generated tables, charts, and the accompanying UEC LOGIKA UI 2026 essay.',
+        'Automated CLI exporter (--hanya-output or full rerun) producing 5 CSV summary tables (aggregate, paired diffs, period averages, AUC/FPR diagnostics, main scenario).',
+        'Generates 7 diagnostic PNG visualizations covering precision, inter-period learning, budget sensitivity, stress testing, and adaptation.',
+      ],
+      id: [
+        'Loop simulasi sintetis multi-periode untuk perbandingan strategi, kurva pembelajaran antarperiode, dan asumsi efek jera.',
+        'Satu snapshot JSON eksperimen yang dipakai bersama agar seluruh tabel, grafik, dan esai UEC LOGIKA UI 2026 selalu sinkron.',
+        'Eksporter CLI otomatis (--hanya-output atau rerun penuh) yang menghasilkan 5 tabel CSV (agregat, selisih berpasangan, rata-rata periode, diagnostik AUC/FPR, skenario utama).',
+        'Menghasilkan 7 grafik diagnostik PNG mencakup presisi, pembelajaran antarperiode, sensitivitas anggaran, uji tekanan, dan adaptasi.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Built as reproducible supporting codebase for the UEC LOGIKA UI 2026 competition essay.',
+        'Strictly documented synthetic assumptions (NumPy 2.3, SciPy 1.17, Matplotlib 3.10).',
+      ],
+      id: [
+        'Kode pendukung yang dapat direproduksi untuk esai kompetisi UEC LOGIKA UI 2026.',
+        'Asumsi parameter sintetis terdokumentasi transparan (NumPy 2.3, SciPy 1.17, Matplotlib 3.10).',
+      ],
+    },
+  },
+  {
+    slug: 'Retail-SIM-with-AI-Forecasting',
+    caseCode: 'FILE-03',
+    title: 'Retail-SIM-with-AI-Forecasting',
+    subtitle: {
+      en: 'AI-Based Retail Management System & Demand Forecasting',
+      id: 'Sistem Informasi Retail Berbasis AI & Forecasting Permintaan',
+    },
+    year: '2026',
+    featured: true,
+    featuredRank: 3,
+    domains: ['data-science', 'software'],
+    primaryLanguage: 'Python',
+    stack: ['Python', 'XGBoost', 'Holt-Winters', 'Node.js', 'Docker'],
+    repoUrl: 'https://github.com/nemo414/Retail-SIM-with-AI-Forecasting',
+    badgeLabel: {
+      en: 'FEATURED // 03',
+      id: 'UNGGULAN // 03',
+    },
+    summary: {
+      en: 'Integrated retail store management information system combining operational transaction records with XGBoost and Holt-Winters demand forecasting for order recommendations.',
+      id: 'Sistem informasi manajemen toko retail terintegrasi yang memadukan pencatatan transaksi dengan forecasting permintaan XGBoost dan Holt-Winters untuk rekomendasi pesanan.',
+    },
+    problem: {
+      en: 'Small and mid-scale retail stores frequently rely on guesswork for restocking, creating alternating stockouts and overstock costs.',
+      id: 'Toko retail skala kecil-menengah sering mengandalkan perkiraan manual saat restock sehingga menimbulkan risiko kehabisan stok atau penumpukan barang.',
+    },
+    architecture: {
+      en: [
+        'Modular repository separating data pipelines (data/), ML forecasting notebooks and models (ml/), backend server (server/), and documentation (docs/).',
+        'Combines gradient-boosted regression (XGBoost) with classical time-series smoothing (Holt-Winters) for demand estimation.',
+        'Docker Compose development environment enabling consistent local orchestration between backend services and ML workflows.',
+      ],
+      id: [
+        'Struktur repositori modular memisahkan pipeline data (data/), model forecasting ML (ml/), backend server (server/), dan dokumentasi (docs/).',
+        'Menggabungkan regresi gradient-boosted (XGBoost) dengan smoothing time-series klasik (Holt-Winters) untuk estimasi permintaan.',
+        'Lingkungan Docker Compose agar orkestrasi layanan backend dan eksperimen ML tetap konsisten.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Accompanies peer-reviewed publication in Simtek: Jurnal Sistem Informasi dan Teknik Komputer (2026).',
+        'End-to-end bridge between business information systems and statistical ML forecasting.',
+      ],
+      id: [
+        'Menjadi bagian dari publikasi ilmiah di Simtek: Jurnal Sistem Informasi dan Teknik Komputer (2026).',
+        'Menjembatani sistem informasi bisnis langsung dengan forecasting ML statistik.',
+      ],
+    },
+  },
+  {
+    slug: 'constant-product-amm',
+    caseCode: 'FILE-04',
+    title: 'constant-product-amm',
+    subtitle: {
+      en: 'Solidity Two-Token Constant-Product AMM (x · y = k)',
+      id: 'Smart Contract Constant-Product AMM Dua Token (x · y = k)',
+    },
+    year: '2026',
+    featured: false,
+    domains: ['quant', 'software'],
+    primaryLanguage: 'Solidity',
+    stack: ['Solidity', 'Hardhat', 'JavaScript', 'Docker', 'Sepolia'],
+    repoUrl: 'https://github.com/nemo414/constant-product-amm',
+    badgeLabel: {
+      en: 'DEFI // AMM',
+      id: 'DEFI // AMM',
+    },
+    summary: {
+      en: 'A Hardhat smart-contract suite implementing a two-token constant-product Automated Market Maker (x · y = k) with full safety invariants and integration tests.',
+      id: 'Rangkaian smart contract Hardhat yang mengimplementasikan Automated Market Maker constant-product (x · y = k) dua token beserta pengujian integrasi menyeluruh.',
+    },
+    problem: {
+      en: 'Building decentralized liquidity pools requires strict invariant preservation, safe rounding direction, slippage bounds, and resilience against token donation or reentrancy attacks.',
+      id: 'Membangun liquidity pool terdesentralisasi menuntut penjagaan invarian k, arah pembulatan yang aman, proteksi slippage, serta ketahanan terhadap donasi token dan reentrancy.',
+    },
+    architecture: {
+      en: [
+        'AmmPool.sol implementing liquidity provisioning, LP shares, swap fees, slippage protection, reserve sync, and reentrancy guards alongside MockERC20.sol.',
+        'Integration test suite (AmmPool.test.js) covering liquidity edge cases, swap math, rounding behavior, k-invariant growth, slippage, and donation recovery.',
+        'Dockerized local Hardhat node plus scripted Sepolia testnet deployment pipeline writing deployed addresses to deployments/sepolia.json.',
+      ],
+      id: [
+        'AmmPool.sol mengimplementasikan likuiditas, LP share, biaya swap, proteksi slippage, sinkronisasi reserve, dan reentrancy guard bersama MockERC20.sol.',
+        'Suite uji integrasi (AmmPool.test.js) menguji likuiditas, perhitungan swap, pembulatan, pertumbuhan k, slippage, dan pemulihan donasi.',
+        'Node Hardhat lokal berbasis Docker ditambah skrip deployment Sepolia yang mencatat alamat kontrak ke deployments/sepolia.json.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Verifies invariant monotonicity (x · y = k growth under fees) directly in automated tests.',
+        'Clean environment configuration supporting isolated local nodes or Sepolia RPC.',
+      ],
+      id: [
+        'Memverifikasi pertumbuhan monotonik invarian (x · y = k dengan fee) secara otomatis di pengujian.',
+        'Konfigurasi lingkungan rapi untuk node lokal terisolasi maupun testnet Sepolia.',
+      ],
+    },
+  },
+  {
+    slug: 'the-machine-poi',
+    caseCode: 'FILE-05',
+    title: 'the-machine-poi',
+    subtitle: {
+      en: 'Local Face-Recognition Surveillance HUD (Person of Interest)',
+      id: 'HUD Pengenalan Wajah Lokal (Terinspirasi Person of Interest)',
+    },
+    year: '2026',
+    featured: false,
+    domains: ['software', 'data-science'],
+    primaryLanguage: 'Python',
+    stack: ['Python', 'Computer Vision', 'OpenCV', 'CSV Logging'],
+    repoUrl: 'https://github.com/nemo414/the-machine-poi',
+    badgeLabel: {
+      en: 'CV // HUD',
+      id: 'CV // HUD',
+    },
+    summary: {
+      en: 'A low-budget local webcam recognition HUD inspired by The Machine in Person of Interest, designed with privacy-aware local processing and neutral UNKNOWN tagging.',
+      id: 'HUD pengenalan wajah lokal berbiaya rendah terinspirasi The Machine di Person of Interest, diproses lokal dengan penandaan netral UNKNOWN.',
+    },
+    problem: {
+      en: 'Wanted to explore real-time face matching and tactical HUD overlays locally without relying on external cloud APIs or storing intrusive camera snapshots.',
+      id: 'Mengeksplorasi pencocokan wajah real-time dan overlay HUD taktis secara lokal tanpa API cloud eksternal atau penyimpanan foto deteksi.',
+    },
+    architecture: {
+      en: [
+        'CLI runner (comvi/machine_hud.py) supporting both single-admin reference photo (--admin) and multi-identity folder registries (--known-dir).',
+        'Conservative labeling semantics: unmatched faces are tagged neutrally as UNKNOWN rather than treated as threats.',
+        'Throttled CSV telemetry (events.csv) logging only local timestamps and labels (at most once per 30s per identity) with no captured frames saved.',
+      ],
+      id: [
+        'CLI runner (comvi/machine_hud.py) mendukung mode satu foto admin (--admin) maupun direktori multi-identitas (--known-dir).',
+        'Semantik label konservatif: wajah yang tidak cocok ditandai netral sebagai UNKNOWN, bukan ancaman.',
+        'Telemetri CSV ter-throttle (events.csv) yang hanya mencatat waktu lokal dan label (maksimal sekali per 30 detik) tanpa menyimpan foto.',
+      ],
+    },
+    highlights: {
+      en: [
+        '100% local execution with explicit opt-out (--no-event-log) and mirrored webcam display.',
+        'Source of the portrait workflow behind this very portfolio’s detective-machine aesthetic.',
+      ],
+      id: [
+        'Eksekusi 100% lokal dengan opsi nonaktif log (--no-event-log) dan mode cermin webcam.',
+        'Terinspirasi langsung menjadi bagian dari estetika investigasi di portofolio ini.',
+      ],
+    },
+  },
+  {
+    slug: 'chessmaster',
+    caseCode: 'FILE-06',
+    title: 'chessmaster',
+    subtitle: {
+      en: 'Native Android Chess Application',
+      id: 'Aplikasi Catur Android Native',
+    },
+    year: '2026',
+    featured: false,
+    domains: ['software'],
+    primaryLanguage: 'Java',
+    stack: ['Java', 'Android SDK', 'Gradle Kotlin DSL'],
+    repoUrl: 'https://github.com/nemo414/chessmaster',
+    badgeLabel: {
+      en: 'ANDROID // JAVA',
+      id: 'ANDROID // JAVA',
+    },
+    summary: {
+      en: 'A native Android chess game application engineered with Java and Gradle Kotlin DSL.',
+      id: 'Aplikasi permainan catur Android native yang dibangun dengan Java dan Gradle Kotlin DSL.',
+    },
+    problem: {
+      en: 'Implementing turn-based board state, rule enforcement, and interactive UI cleanly within the native Android activity lifecycle.',
+      id: 'Mengimplementasikan state papan berbasis giliran, aturan permainan, dan antarmuka interaktif secara rapi pada lifecycle Android native.',
+    },
+    architecture: {
+      en: [
+        'Standard Android Gradle Kotlin-DSL project structure (app/, build.gradle.kts, settings.gradle.kts).',
+        'Java codebase structuring board interactions and mobile UI rendering cleanly inside Android Studio.',
+      ],
+      id: [
+        'Struktur proyek Android standar berbasis Gradle Kotlin DSL (app/, build.gradle.kts, settings.gradle.kts).',
+        'Basis kode Java yang menata interaksi papan serta rendering antarmuka mobile di Android Studio.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Demonstrates cross-platform software breadth beyond web and Python systems.',
+        'Open-source repository ready for local Gradle build.',
+      ],
+      id: [
+        'Menunjukkan cakupan rekayasa perangkat lunak lintas platform di luar web dan Python.',
+        'Repositori terbuka siap build langsung lewat Gradle.',
+      ],
+    },
+  },
+];
+
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    id: 'simtek-2026',
+    code: 'PUB-01',
+    year: '2026',
+    venue: 'Simtek: Jurnal Sistem Informasi dan Teknik Komputer',
+    title:
+      'Design and Development of an AI-Based Retail Store Management Information System for Demand Forecasting and Order Recommendation',
+    roleNote: {
+      en: 'Published Academic Paper · 2026',
+      id: 'Publikasi Jurnal Ilmiah · 2026',
+    },
+    summary: {
+      en: 'Integrates retail transaction management with AI-driven demand forecasting models (XGBoost and Holt-Winters) to deliver actionable restock order recommendations.',
+      id: 'Mengintegrasikan manajemen transaksi toko retail dengan model forecasting permintaan berbasis AI (XGBoost dan Holt-Winters) untuk rekomendasi pemesanan stok.',
+    },
+    stack: ['XGBoost', 'Holt-Winters', 'Time-Series', 'Information Systems'],
+    relatedProjectSlug: 'Retail-SIM-with-AI-Forecasting',
+  },
+  {
+    id: 'infomatek-2026',
+    code: 'PUB-02',
+    year: '2026',
+    venue: 'Infomatek',
+    title:
+      'Design and Implementation of a Website-Based Laundry Service Information System for Laundry SMEs using the Waterfall Method',
+    roleNote: {
+      en: 'Published Academic Paper · 2026',
+      id: 'Publikasi Jurnal Ilmiah · 2026',
+    },
+    summary: {
+      en: 'Full-stack web information system built for laundry SMEs using Next.js, TypeScript, and MySQL, deployed on Vercel with automated GitHub CI/CD pipelines.',
+      id: 'Sistem informasi web full-stack untuk UMKM laundry menggunakan Next.js, TypeScript, dan MySQL, di-deploy ke Vercel dengan integrasi CI/CD GitHub.',
+    },
+    stack: ['Next.js', 'TypeScript', 'MySQL', 'Vercel CI/CD', 'Waterfall'],
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: 'quant-systems',
+    code: 'SPEC-A',
+    title: {
+      en: 'Quant & Systems',
+      id: 'Quant & Systems',
+    },
+    skills: [
+      'Go',
+      'Limit Order Books',
+      'Monte Carlo Simulation',
+      'Bayesian Updating',
+      'Game Theory',
+      'Solidity / AMM',
+      'Binary IPC Protocols',
+      'Competitive Programming',
+    ],
+  },
+  {
+    id: 'data-science',
+    code: 'SPEC-B',
+    title: {
+      en: 'Data Science & ML',
+      id: 'Data Science & ML',
+    },
+    skills: [
+      'Python',
+      'NumPy',
+      'SciPy',
+      'XGBoost',
+      'Holt-Winters',
+      'Matplotlib',
+      'OpenCV / Computer Vision',
+      'Statistical Diagnostics',
+    ],
+  },
+  {
+    id: 'software-web',
+    code: 'SPEC-C',
+    title: {
+      en: 'Software & Web',
+      id: 'Software & Web',
+    },
+    skills: [
+      'TypeScript',
+      'Next.js',
+      'React',
+      'Tailwind CSS',
+      'Node.js',
+      'MySQL',
+      'Java (Android)',
+      'Docker & Git CI/CD',
+    ],
+  },
+];
+
+export const NODE_LABELS: Record<
+  NodeId,
+  {
+    index: string;
+    short: LocalizedText;
+    title: LocalizedText;
+    ribbon: LocalizedText;
+    cardSubtitle: LocalizedText;
+  }
+> = {
+  profile: {
+    index: '01',
+    short: { en: 'PROFILE', id: 'PROFIL' },
+    title: { en: 'Subject Profile', id: 'Profil Subjek' },
+    ribbon: { en: 'SUBJECT // OPEN PROFILE ›', id: 'SUBJEK // BUKA PROFIL ›' },
+    cardSubtitle: { en: 'ALI DZAKI · UNSRI', id: 'ALI DZAKI · UNSRI' },
+  },
+  experience: {
+    index: '02',
+    short: { en: 'EXPERIENCE', id: 'PENGALAMAN' },
+    title: { en: 'Experience & Education', id: 'Pengalaman & Pendidikan' },
+    ribbon: { en: 'EXPERIENCE // OPEN ›', id: 'PENGALAMAN // BUKA ›' },
+    cardSubtitle: { en: 'PLN UID S2JB · UNSRI', id: 'PLN UID S2JB · UNSRI' },
+  },
+  projects: {
+    index: '03',
+    short: { en: 'PROJECTS', id: 'PROYEK' },
+    title: { en: 'Project Case Files', id: 'Berkas Kasus Proyek' },
+    ribbon: { en: 'CASE FILES // 06 ›', id: 'BERKAS PROYEK // 06 ›' },
+    cardSubtitle: { en: 'QUANT · DS · SOFTWARE', id: 'QUANT · DS · SOFTWARE' },
+  },
+  research: {
+    index: '04',
+    short: { en: 'RESEARCH', id: 'RISET' },
+    title: { en: 'Research & Skills', id: 'Riset & Keahlian' },
+    ribbon: { en: 'RESEARCH // SKILLS ›', id: 'RISET // KEAHLIAN ›' },
+    cardSubtitle: { en: '2 PAPERS · CODEFORCES', id: '2 JURNAL · CODEFORCES' },
+  },
+  contact: {
+    index: '05',
+    short: { en: 'CONTACT', id: 'KONTAK' },
+    title: { en: 'Make Contact', id: 'Hubungi Saya' },
+    ribbon: { en: 'CONTACT // DISPATCH ›', id: 'KONTAK // KIRIM PESAN ›' },
+    cardSubtitle: { en: 'RECRUITERS & PROJECTS', id: 'REKRUTER & PROYEK' },
+  },
+};
+
+export const UI_COPY = {
+  preloader: {
+    initializing: { en: 'INITIALIZING CASE BOARD...', id: 'MENYIAPKAN PAPAN KASUS...' },
+    loadingAssets: { en: 'PINNING EVIDENCE & STRINGS...', id: 'MEMASANG BUKTI & BENANG...' },
+    calibrating: { en: 'CALIBRATING SPOTLIGHT RIG...', id: 'MENYELARASKAN LAMPU SOROT...' },
+    ready: { en: 'PORTFOLIO READY', id: 'PORTOFOLIO SIAP' },
+    skip: { en: 'SKIP ›', id: 'LEWATI ›' },
+    subjectLine: {
+      en: 'SUBJECT // MUHAMMAD ALI DZAKI ARRIDHO',
+      id: 'SUBJEK // MUHAMMAD ALI DZAKI ARRIDHO',
+    },
+  },
+  hud: {
+    overview: { en: 'OVERVIEW', id: 'IKHTISAR' },
+    commandMenu: { en: 'COMMAND MENU', id: 'MENU NAVIGASI' },
+    collapse: { en: 'HIDE', id: 'TUTUP' },
+    sfxOn: { en: 'SFX: ON', id: 'SFX: ON' },
+    sfxOff: { en: 'SFX: OFF', id: 'SFX: OFF' },
+    mode2d: { en: '2D PORTFOLIO', id: 'MODE 2D' },
+    mode3d: { en: '3D BOARD', id: 'PAPAN 3D' },
+    scrollHint: { en: 'SCROLL TO INVESTIGATE', id: 'SCROLL UNTUK TELUSURI' },
+    clickHint: { en: 'CLICK ANY PIN OR CARD', id: 'KLIK PIN ATAU KARTU' },
+    closeEsc: { en: 'CLOSE [ESC]', id: 'TUTUP [ESC]' },
+  },
+  profile: {
+    heading: { en: 'SUBJECT PROFILE', id: 'PROFIL SUBJEK' },
+    sub: { en: 'CONFIDANT FILE // #00', id: 'BERKAS SUBJEK // #00' },
+    viewInk: { en: 'ANONYMOUS MODE', id: 'MODE ANONIM' },
+    viewReal: { en: 'REVEAL REAL PHOTO', id: 'TAMPILKAN FOTO ASLI' },
+    exploreProjects: { en: 'INSPECT CASE FILES ›', id: 'LIHAT BERKAS PROYEK ›' },
+    contactNow: { en: 'MAKE CONTACT ›', id: 'HUBUNGI SAYA ›' },
+    pillarsHeading: { en: 'CORE DISCIPLINES', id: 'DISIPLIN UTAMA' },
+  },
+  experience: {
+    heading: { en: 'EXPERIENCE & EDUCATION', id: 'PENGALAMAN & PENDIDIKAN' },
+    sub: { en: 'TIMELINE LOG // PALEMBANG', id: 'RIWAYAT // PALEMBANG' },
+  },
+  projects: {
+    heading: { en: 'PROJECT CASE FILES', id: 'BERKAS KASUS PROYEK' },
+    sub: { en: 'GITHUB // NEMO414', id: 'GITHUB // NEMO414' },
+    filters: {
+      all: { en: 'ALL', id: 'SEMUA' },
+      quant: { en: 'QUANT', id: 'QUANT' },
+      'data-science': { en: 'DATA SCIENCE', id: 'DATA SCIENCE' },
+      software: { en: 'SOFTWARE', id: 'SOFTWARE' },
+    },
+    inspectCase: { en: 'OPEN CASE FILE ›', id: 'BUKA BERKAS ›' },
+    backToList: { en: '‹ ALL CASE FILES', id: '‹ SEMUA BERKAS' },
+    problem: { en: 'THE PROBLEM', id: 'MASALAH' },
+    architecture: { en: 'ARCHITECTURE & DESIGN', id: 'ARSITEKTUR & DESAIN' },
+    highlights: { en: 'KEY HIGHLIGHTS', id: 'SOROTAN UTAMA' },
+    viewRepo: { en: 'VIEW ON GITHUB ↗', id: 'LIHAT DI GITHUB ↗' },
+  },
+  research: {
+    heading: { en: 'RESEARCH & SKILLS', id: 'RISET & KEAHLIAN' },
+    sub: { en: 'PUBLICATIONS · SKILLS · CP', id: 'PUBLIKASI · SKILL · CP' },
+    papersHeading: { en: 'PEER-REVIEWED PUBLICATIONS (2026)', id: 'PUBLIKASI JURNAL (2026)' },
+    arsenalHeading: { en: 'TECHNICAL SKILLS', id: 'KEAHLIAN TEKNIS' },
+    cpHeading: { en: 'COMPETITIVE PROGRAMMING', id: 'COMPETITIVE PROGRAMMING' },
+    cpBody: {
+      en: 'Active practice handle on Codeforces sharpening algorithms, data structures, and problem-solving speed.',
+      id: 'Akun latihan aktif di Codeforces untuk mengasah algoritma, struktur data, dan kecepatan problem solving.',
+    },
+    cpCta: { en: 'OPEN CODEFORCES ↗', id: 'BUKA CODEFORCES ↗' },
+    openRelated: { en: 'LINKED REPO ›', id: 'REPO TERKAIT ›' },
+  },
+  contact: {
+    heading: { en: 'MAKE CONTACT', id: 'HUBUNGI SAYA' },
+    sub: { en: 'DIRECT DISPATCH // OPEN CHANNEL', id: 'SALURAN LANGSUNG // TERBUKA' },
+    intro: {
+      en: 'Available for software engineering, data science, and quantitative developer internships, full-time roles, and select technical collaborations.',
+      id: 'Terbuka untuk peluang magang, full-time, dan kolaborasi proyek di bidang software engineering, data science, maupun quantitative development.',
+    },
+    copyEmail: { en: 'COPY EMAIL', id: 'SALIN EMAIL' },
+    copied: { en: 'COPIED!', id: 'TERSALIN!' },
+    formName: { en: 'YOUR NAME', id: 'NAMA ANDA' },
+    formEmail: { en: 'YOUR EMAIL', id: 'EMAIL ANDA' },
+    formTopic: { en: 'TOPIC', id: 'TOPIK' },
+    formMessage: { en: 'MESSAGE', id: 'PESAN' },
+    topicOptions: {
+      recruiter: { en: 'Recruiter / Role Opportunity', id: 'Rekruter / Peluang Kerja' },
+      project: { en: 'Project Collaboration', id: 'Kolaborasi Proyek' },
+      general: { en: 'General Inquiry', id: 'Pertanyaan Umum' },
+    },
+    submit: { en: 'SEND DISPATCH ›', id: 'KIRIM PESAN ›' },
+    sending: { en: 'TRANSMITTING...', id: 'MENGIRIM...' },
+    sentTitle: { en: 'DISPATCH PREPARED', id: 'PESAN SIAP DIKIRIM' },
+    sentMailto: {
+      en: 'Your email client has been launched with a pre-filled draft to alidzaki20@gmail.com. You can also copy the email address above directly.',
+      id: 'Aplikasi email Anda dibuka dengan draf pesan menuju alidzaki20@gmail.com. Anda juga bisa langsung menyalin alamat email di atas.',
+    },
+    sentApi: {
+      en: 'Message delivered successfully. Thanks for reaching out!',
+      id: 'Pesan berhasil terkirim. Terima kasih sudah menghubungi!',
+    },
+    errorMsg: {
+      en: 'Please fill in your name, a valid email, and a short message.',
+      id: 'Mohon lengkapi nama, email valid, dan pesan singkat Anda.',
+    },
+    networkFallback: {
+      en: 'Endpoint unavailable — switched to pre-filled email draft.',
+      id: 'Endpoint tidak tersedia — dialihkan ke draf email otomatis.',
+    },
+    channels: { en: 'DIRECT CHANNELS', id: 'TAUTAN LANGSUNG' },
+  },
+  mode2d: {
+    backToBoard: { en: 'SWITCH TO 3D BOARD ›', id: 'BUKA PAPAN 3D ›' },
+    heroTag: { en: 'PORTFOLIO // 2D VIEW', id: 'PORTOFOLIO // MODE 2D' },
+  },
+} as const;

@@ -288,6 +288,7 @@ export function PortfolioApp() {
               activeStop={activeStop}
               paused={!preloaderDone || openDossier !== null}
               freezeCanvas={preloaderDone && openDossier !== null}
+              machineHudOpen={machineHudOpen}
               onActiveStopChange={setActiveStop}
               onSelectNode={handleSelectBoardNode}
               onSceneReady={handleSceneReady}

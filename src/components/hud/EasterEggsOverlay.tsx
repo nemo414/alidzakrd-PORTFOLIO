@@ -148,21 +148,6 @@ export function EasterEggsOverlay({
               }}
             />
 
-            {/* Center Targeting Reticle Box */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[290px] sm:w-[320px] sm:h-[350px]">
-              <span className="absolute top-0 left-0 w-7 h-7 border-t-[3px] border-l-[3px] border-white" />
-              <span className="absolute top-0 right-0 w-7 h-7 border-t-[3px] border-r-[3px] border-white" />
-              <span className="absolute bottom-0 left-0 w-7 h-7 border-b-[3px] border-l-[3px] border-white" />
-              <span className="absolute bottom-0 right-0 w-7 h-7 border-b-[3px] border-r-[3px] border-white" />
-
-              <div className="absolute -top-9 left-0 bg-black/90 border border-white px-2.5 py-0.5 font-mono text-[10px] font-black tracking-[0.14em] text-white uppercase">
-                ADMIN // RELEVANT ASSET
-              </div>
-              <div className="absolute -bottom-11 right-0 bg-white text-black px-2.5 py-0.5 font-mono text-[10px] font-black tracking-[0.1em] uppercase text-right">
-                MUHAMMAD ALI DZAKI · ID-00
-              </div>
-            </div>
-
             {/* Top-Right Telemetry Feed */}
             <div className="hidden sm:block fixed top-16 right-5 bg-black/85 border border-white/80 px-3.5 py-2.5 font-mono text-[10px] text-white space-y-1">
               <div className="font-black tracking-[0.14em]">THE MACHINE // LOCAL HUD</div>

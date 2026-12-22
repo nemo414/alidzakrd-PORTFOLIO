@@ -151,6 +151,7 @@ export default function InvestigationBoardCanvas({
   activeStop,
   paused,
   freezeCanvas,
+  machineHudOpen = false,
   onActiveStopChange,
   onSelectNode,
   onSceneReady,
@@ -164,6 +165,7 @@ export default function InvestigationBoardCanvas({
   activeStop: CameraStopId;
   paused: boolean;
   freezeCanvas: boolean;
+  machineHudOpen?: boolean;
   onActiveStopChange: (stop: CameraStopId) => void;
   onSelectNode: (nodeId: NodeId) => void;
   onSceneReady: () => void;
@@ -215,6 +217,7 @@ export default function InvestigationBoardCanvas({
           <CenterHybridPortrait
             locale={locale}
             isActive={activeNode === 'profile'}
+            machineHudOpen={machineHudOpen}
             onSelect={() => onSelectNode('profile')}
             onTriggerCallingCard={onTriggerCallingCard}
           />

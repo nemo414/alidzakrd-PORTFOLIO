@@ -44,7 +44,10 @@ export interface ProjectItem {
 
 export interface WebsiteShowcaseItem {
   id: string;
+  code: string;
   title: string;
+  domain: string;
+  role: LocalizedText;
   subtitle: LocalizedText;
   screenshotSrc: string;
   liveUrl: string;
@@ -81,6 +84,7 @@ export interface PublicationItem {
   doi?: string;
   doiUrl?: string;
   pdfUrl?: string;
+  liveUrl?: string;
   relatedProjectSlug?: string;
 }
 
@@ -96,12 +100,12 @@ export const IDENTITY = {
   shortName: 'Ali Dzaki',
   handle: 'nemo414',
   codeforcesHandle: 'alidzakrd',
-  kaggleHandle: '',
+  kaggleHandle: 'alidzaki',
   email: 'alidzaki20@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/alidzaki',
   githubUrl: 'https://github.com/nemo414',
   codeforcesUrl: 'https://codeforces.com/profile/alidzakrd',
-  kaggleUrl: '',
+  kaggleUrl: 'https://www.kaggle.com/alidzaki',
   location: 'Palembang, Indonesia',
   roles: {
     en: 'Software Engineer · System Analyst · Data Analyst',
@@ -558,7 +562,64 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [];
+export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
+  {
+    id: 'para-laundry',
+    code: 'WEB-01',
+    title: 'Para Laundry',
+    domain: 'para-laundry.vercel.app',
+    role: { en: 'Frontend Developer', id: 'Frontend Developer' },
+    subtitle: {
+      en: 'Web-based laundry service information system for SMEs in Indralaya with order tracking, service catalog, and pricing. Featured in Infomatek (2026).',
+      id: 'Sistem informasi layanan laundry berbasis web untuk UMKM di Indralaya dengan pelacakan pesanan, katalog layanan, dan daftar harga. Dipublikasikan di Infomatek (2026).',
+    },
+    screenshotSrc: '/images/showcase/para-laundry.png',
+    liveUrl: 'https://para-laundry.vercel.app/',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'MySQL', 'Vercel'],
+  },
+  {
+    id: 'berkode',
+    code: 'WEB-02',
+    title: 'BerKode',
+    domain: 'berkode.vercel.app',
+    role: { en: 'Frontend Developer', id: 'Frontend Developer' },
+    subtitle: {
+      en: 'Digital agency landing page and service showcase offering web development, app engineering, and UI/UX design for SMEs and startups in Palembang.',
+      id: 'Landing page dan profil layanan digital agency untuk jasa pembuatan website, aplikasi, serta desain UI/UX bagi UMKM dan startup di Palembang.',
+    },
+    screenshotSrc: '/images/showcase/berkode.png',
+    liveUrl: 'https://berkode.vercel.app/',
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'UI/UX', 'Vercel'],
+  },
+  {
+    id: 'indralaya-fitpulse',
+    code: 'WEB-03',
+    title: 'Indralaya FitPulse',
+    domain: 'indralayafitpulse.vercel.app',
+    role: { en: 'Frontend Developer', id: 'Frontend Developer' },
+    subtitle: {
+      en: 'Campus fitness center web platform at Universitas Sriwijaya featuring virtual facility tours, training zones, equipment catalog, schedules, and membership plans.',
+      id: 'Platform web pusat kebugaran kampus di Universitas Sriwijaya lengkap dengan virtual tour fasilitas, zona latihan, katalog alat, jadwal, dan paket keanggotaan.',
+    },
+    screenshotSrc: '/images/showcase/indralaya-fitpulse.png',
+    liveUrl: 'https://indralayafitpulse.vercel.app/',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Virtual Tour', 'Vercel'],
+  },
+  {
+    id: 'makan-bergizi-gratis',
+    code: 'WEB-04',
+    title: 'SIM-MBG SPPG Sungai Selayur 1',
+    domain: 'makan-bergizi-gratis-nine.vercel.app',
+    role: { en: 'Frontend Developer', id: 'Frontend Developer' },
+    subtitle: {
+      en: 'Management information system web interface for Satuan Pelayanan Pemenuhan Gizi (SPPG) Sungai Selayur 1 supporting Badan Gizi Nasional (BGN) operations.',
+      id: 'Antarmuka web sistem informasi manajemen untuk Satuan Pelayanan Pemenuhan Gizi (SPPG) Sungai Selayur 1 yang mendukung operasional Badan Gizi Nasional (BGN).',
+    },
+    screenshotSrc: '/images/showcase/makan-bergizi-gratis.png',
+    liveUrl: 'https://makan-bergizi-gratis-nine.vercel.app/',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Management IS', 'Vercel'],
+  },
+];
 
 export const PUBLICATIONS: PublicationItem[] = [
   {
@@ -599,6 +660,7 @@ export const PUBLICATIONS: PublicationItem[] = [
     stack: ['Next.js', 'TypeScript', 'MySQL', 'Vercel CI/CD', 'Waterfall'],
     doi: '10.23969/infomatek.v28i1.36729',
     doiUrl: 'https://doi.org/10.23969/infomatek.v28i1.36729',
+    liveUrl: 'https://para-laundry.vercel.app/',
   },
 ];
 
@@ -760,6 +822,15 @@ export const UI_COPY = {
     viewRepo: { en: 'VIEW ON GITHUB ↗', id: 'LIHAT DI GITHUB ↗' },
     liveSite: { en: 'LIVE SITE ↗', id: 'BUKA WEBSITE ↗' },
     showcaseHeading: { en: 'DEPLOYED WEBSITE SHOWCASE', id: 'SHOWCASE WEBSITE TERDEPLOY' },
+    tabCaseFiles: { en: 'CASE FILES', id: 'BERKAS KASUS' },
+    tabWebShowcase: { en: 'WEB SHOWCASE', id: 'SHOWCASE WEB' },
+    openFolder: { en: 'OPEN FOLDER ›', id: 'BUKA BERKAS ›' },
+    backToFolders: { en: '‹ ALL FOLDERS', id: '‹ SEMUA BERKAS' },
+    folderHint: {
+      en: 'HOVER A FOLDER TO PEEK INSIDE · CLICK TO OPEN FULL FILE',
+      id: 'ARAHKAN KURSOR KE BERKAS UNTUK MENGINTIP · KLIK UNTUK MEMBUKA',
+    },
+    zoomShot: { en: 'FULLSCREEN PREVIEW', id: 'LIHAT LAYAR PENUH' },
   },
   research: {
     heading: { en: 'RESEARCH & SKILLS', id: 'RISET & KEAHLIAN' },

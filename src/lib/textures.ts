@@ -338,7 +338,7 @@ export function createEvidenceCardTexture(
 
   // Bottom ruled metadata strip
   const footMap: Record<Exclude<NodeId, 'profile'>, { en: string; id: string }> = {
-    experience: { en: 'PLN · UNIV. SRIWIJAYA · AL-KAHFI', id: 'PLN · UNIV. SRIWIJAYA · AL-KAHFI' },
+    experience: { en: '', id: '' },
     projects: { en: 'HFT · BENFORD · AI RETAIL · AMM', id: 'HFT · BENFORD · AI RETAIL · AMM' },
     research: { en: '2 PUBLICATIONS · 3 SKILL TRACKS', id: '2 PUBLIKASI · 3 JALUR KEAHLIAN' },
     contact: { en: 'RECRUITERS & PROJECT INQUIRIES', id: 'REKRUTER & KOLABORASI PROYEK' },
@@ -350,9 +350,12 @@ export function createEvidenceCardTexture(
   ctx.lineTo(w - 44, 608);
   ctx.stroke();
 
-  ctx.fillStyle = '#181818';
-  ctx.font = 'bold 21px monospace';
-  ctx.fillText(footMap[nodeId][locale], 46, 650);
+  const footText = footMap[nodeId][locale];
+  if (footText) {
+    ctx.fillStyle = '#181818';
+    ctx.font = 'bold 21px monospace';
+    ctx.fillText(footText, 46, 650);
+  }
 
   // Subtle barcode graphic
   for (let x = 46; x < 248; x += 7) {
@@ -459,11 +462,11 @@ export function createStickyNoteTexture(variant: StickyVariant): THREE.CanvasTex
   } else {
     ctx.font = 'bold 20px monospace';
     ctx.fillText('SUBJECT CAMPUS', 32, 68);
-    ctx.font = 'bold 36px sans-serif';
-    ctx.fillText('UNSRI', 32, 144);
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('UNIV. SRIWIJAYA', 32, 144);
     ctx.font = 'bold 22px monospace';
-    ctx.fillText('Sistem Informasi', 32, 208);
-    ctx.fillText('Semester 5', 32, 248);
+    ctx.fillText('Information System', 32, 208);
+    ctx.fillText('Class of 2024', 32, 248);
     ctx.fillText('FASILKOM · ID', 32, 294);
   }
 

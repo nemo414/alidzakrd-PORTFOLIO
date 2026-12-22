@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Anton, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 const anton = Anton({
@@ -43,6 +44,7 @@ export default function RootLayout({
         className="bg-[#050505] text-white antialiased overflow-x-hidden selection:bg-white selection:text-black"
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );

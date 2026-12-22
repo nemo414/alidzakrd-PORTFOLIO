@@ -10,7 +10,6 @@ import {
   Globe,
   Mail,
   Send,
-  X,
 } from 'lucide-react';
 import {
   EXPERIENCES,
@@ -24,7 +23,6 @@ import {
   type NodeId,
   type ProjectDomain,
   type ProjectItem,
-  type WebsiteShowcaseItem,
 } from '@/data/portfolio';
 import {
   P5Heading,
@@ -33,6 +31,7 @@ import {
   P5StarIcon,
   P5Tag,
 } from '@/components/ui/P5Primitives';
+import { WebsiteFoldersShowcase } from '@/components/dossier/WebsiteFoldersShowcase';
 import { p5Sfx } from '@/lib/sfx';
 
 export function ProfileDossier({
@@ -360,8 +359,8 @@ export function ProjectsDossier({
   selectedSlug: string | null;
   onSelectCase: (slug: string | null) => void;
 }) {
+  const [activeSubTab, setActiveSubTab] = useState<'cases' | 'websites'>('cases');
   const [domain, setDomain] = useState<ProjectDomain>('all');
-  const [previewItem, setPreviewItem] = useState<WebsiteShowcaseItem | null>(null);
 
   const selectedProject = useMemo(
     () => (selectedSlug ? PROJECTS.find((p) => p.slug === selectedSlug) ?? null : null),
@@ -391,247 +390,164 @@ export function ProjectsDossier({
         highlightIndex={1}
       />
 
-      {/* Domain Filters */}
-      <div className="flex flex-wrap gap-2.5">
-        {DOMAIN_FILTERS.map((d) => {
-          const count =
-            d === 'all'
-              ? PROJECTS.length
-              : PROJECTS.filter((p) => p.domains.includes(d)).length;
-          return (
-            <P5RibbonButton
-              key={d}
-              type="button"
-              size="sm"
-              active={domain === d}
-              variant={domain === d ? 'white' : 'black'}
-              onClick={() => setDomain(d)}
-            >
-              {UI_COPY.projects.filters[d][locale]} [{count}]
-            </P5RibbonButton>
-          );
-        })}
+      {/* Sub-Tabs: CASE FILES vs SEMI-3D WEB SHOWCASE */}
+      <div className="flex flex-wrap items-center gap-3 pb-3 border-b-2 border-white/25">
+        <P5RibbonButton
+          type="button"
+          size="md"
+          withShard={activeSubTab === 'cases'}
+          active={activeSubTab === 'cases'}
+          variant={activeSubTab === 'cases' ? 'white' : 'outline'}
+          onClick={() => setActiveSubTab('cases')}
+        >
+          {UI_COPY.projects.tabCaseFiles[locale]} [{PROJECTS.length}]
+        </P5RibbonButton>
+        <P5RibbonButton
+          type="button"
+          size="md"
+          withShard={activeSubTab === 'websites'}
+          active={activeSubTab === 'websites'}
+          variant={activeSubTab === 'websites' ? 'white' : 'outline'}
+          onClick={() => setActiveSubTab('websites')}
+        >
+          {UI_COPY.projects.tabWebShowcase[locale]} [{WEB_SHOWCASE.length}]
+        </P5RibbonButton>
       </div>
 
-      {/* Case File Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {filtered.map((project) => (
-          <article
-            key={project.slug}
-            onClick={() => {
-              p5Sfx.playSlash();
-              onSelectCase(project.slug);
-            }}
-            onMouseEnter={() => p5Sfx.playHover()}
-            className={`group relative cursor-pointer border-2 p-5 transition-all duration-150 hover:-translate-y-1 flex flex-col gap-3 ${
-              project.featured
-                ? 'bg-white text-black border-black shadow-[6px_6px_0_#ffffff] hover:shadow-[8px_8px_0_#ffffff]'
-                : 'bg-[#101010] text-white border-white shadow-[5px_5px_0_#ffffff] hover:bg-[#191919]'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span
-                className={`font-mono text-[10px] font-black tracking-[0.12em] uppercase px-2 py-0.5 p5-skew-box ${
-                  project.featured ? 'bg-black text-white' : 'bg-white text-black'
-                }`}
-              >
-                {project.badgeLabel[locale]}
-              </span>
-              <span
-                className={`font-mono text-[10px] font-bold tracking-[0.08em] ${
-                  project.featured ? 'text-neutral-700' : 'text-neutral-400'
-                }`}
-              >
-                {project.caseCode} · {project.primaryLanguage}
-              </span>
-            </div>
-
-            <div>
-              <h3 className="font-display text-2xl sm:text-[26px] uppercase tracking-wide leading-tight break-words">
-                {project.title}
-              </h3>
-              <p
-                className={`font-mono text-[11px] font-bold mt-1 ${
-                  project.featured ? 'text-neutral-800' : 'text-neutral-300'
-                }`}
-              >
-                {project.subtitle[locale]}
-              </p>
-            </div>
-
-            <p
-              className={`text-xs sm:text-sm leading-relaxed line-clamp-3 ${
-                project.featured ? 'text-neutral-800' : 'text-neutral-300'
-              }`}
-            >
-              {project.summary[locale]}
-            </p>
-
-            <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
-              {project.stack.slice(0, 4).map((t) => (
-                <span
-                  key={t}
-                  className={`font-mono text-[10px] font-bold px-2 py-0.5 border uppercase ${
-                    project.featured
-                      ? 'border-black text-black'
-                      : 'border-neutral-600 text-neutral-300'
-                  }`}
+      {activeSubTab === 'websites' ? (
+        <WebsiteFoldersShowcase locale={locale} />
+      ) : (
+        <>
+          {/* Domain Filters */}
+          <div className="flex flex-wrap gap-2.5">
+            {DOMAIN_FILTERS.map((d) => {
+              const count =
+                d === 'all'
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.domains.includes(d)).length;
+              return (
+                <P5RibbonButton
+                  key={d}
+                  type="button"
+                  size="sm"
+                  active={domain === d}
+                  variant={domain === d ? 'white' : 'black'}
+                  onClick={() => setDomain(d)}
                 >
-                  {t}
-                </span>
-              ))}
-            </div>
+                  {UI_COPY.projects.filters[d][locale]} [{count}]
+                </P5RibbonButton>
+              );
+            })}
+          </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-current/20 gap-2">
-              <span className="font-mono text-[11px] font-black tracking-[0.1em] uppercase group-hover:translate-x-1 transition-transform">
-                {UI_COPY.projects.inspectCase[locale]}
-              </span>
-              <div className="flex items-center gap-3">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className={`font-mono text-[10px] font-black uppercase px-2 py-0.5 p5-skew-box transition-colors ${
-                      project.featured
-                        ? 'bg-black text-white hover:bg-neutral-800'
-                        : 'bg-white text-black hover:bg-neutral-200'
+          {/* Case File Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {filtered.map((project) => (
+              <article
+                key={project.slug}
+                onClick={() => {
+                  p5Sfx.playSlash();
+                  onSelectCase(project.slug);
+                }}
+                onMouseEnter={() => p5Sfx.playHover()}
+                className={`group relative cursor-pointer border-2 p-5 transition-all duration-150 hover:-translate-y-1 flex flex-col gap-3 ${
+                  project.featured
+                    ? 'bg-white text-black border-black shadow-[6px_6px_0_#ffffff] hover:shadow-[8px_8px_0_#ffffff]'
+                    : 'bg-[#101010] text-white border-white shadow-[5px_5px_0_#ffffff] hover:bg-[#191919]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`font-mono text-[10px] font-black tracking-[0.12em] uppercase px-2 py-0.5 p5-skew-box ${
+                      project.featured ? 'bg-black text-white' : 'bg-white text-black'
                     }`}
                   >
-                    {UI_COPY.projects.liveSite[locale]}
-                  </a>
-                )}
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className={`font-mono text-[10px] font-bold uppercase underline underline-offset-4 ${
-                    project.featured
-                      ? 'text-black hover:text-neutral-600'
-                      : 'text-neutral-300 hover:text-white'
+                    {project.badgeLabel[locale]}
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] font-bold tracking-[0.08em] ${
+                      project.featured ? 'text-neutral-700' : 'text-neutral-400'
+                    }`}
+                  >
+                    {project.caseCode} · {project.primaryLanguage}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-2xl sm:text-[26px] uppercase tracking-wide leading-tight break-words">
+                    {project.title}
+                  </h3>
+                  <p
+                    className={`font-mono text-[11px] font-bold mt-1 ${
+                      project.featured ? 'text-neutral-800' : 'text-neutral-300'
+                    }`}
+                  >
+                    {project.subtitle[locale]}
+                  </p>
+                </div>
+
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed line-clamp-3 ${
+                    project.featured ? 'text-neutral-800' : 'text-neutral-300'
                   }`}
                 >
-                  GitHub ↗
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+                  {project.summary[locale]}
+                </p>
 
-      {/* Deployed Website Screenshot Showcase */}
-      {WEB_SHOWCASE.length > 0 && (
-        <section className="space-y-4 pt-4">
-          <div className="font-mono text-xs font-black tracking-[0.14em] text-neutral-400 uppercase">
-            {'// '}
-            {UI_COPY.projects.showcaseHeading[locale]}
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {WEB_SHOWCASE.map((site) => (
-              <article
-                key={site.id}
-                className="bg-[#101010] border-2 border-white shadow-[5px_5px_0_#ffffff] flex flex-col overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    p5Sfx.playClick();
-                    setPreviewItem(site);
-                  }}
-                  className="group relative aspect-[16/10] w-full bg-black overflow-hidden border-b-2 border-white cursor-pointer text-left"
-                >
-                  <img
-                    src={site.screenshotSrc}
-                    alt={site.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <span className="absolute bottom-2 right-2 bg-black/90 text-white border border-white px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider">
-                    ZOOM ↗
-                  </span>
-                </button>
-                <div className="p-4 flex flex-col gap-3 flex-1">
-                  <div>
-                    <h4 className="font-display text-xl uppercase tracking-wide text-white leading-tight">
-                      {site.title}
-                    </h4>
-                    <p className="text-xs text-neutral-300 mt-1 leading-relaxed">
-                      {site.subtitle[locale]}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mt-auto">
-                    {site.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono text-[10px] font-bold px-2 py-0.5 border border-neutral-600 text-neutral-300 uppercase"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-white/20 gap-2">
-                    <a
-                      href={site.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onMouseEnter={() => p5Sfx.playHover()}
-                      onClick={() => p5Sfx.playClick()}
-                      className="inline-flex items-center gap-1.5 bg-white text-black px-3 py-1 p5-skew-box font-mono text-[11px] font-black uppercase hover:bg-neutral-200 transition-colors"
+                <div className="flex flex-wrap gap-1.5 mt-auto pt-1">
+                  {project.stack.slice(0, 4).map((t) => (
+                    <span
+                      key={t}
+                      className={`font-mono text-[10px] font-bold px-2 py-0.5 border uppercase ${
+                        project.featured
+                          ? 'border-black text-black'
+                          : 'border-neutral-600 text-neutral-300'
+                      }`}
                     >
-                      <Globe className="w-3.5 h-3.5" />
-                      <span>{UI_COPY.projects.liveSite[locale]}</span>
-                    </a>
-                    {site.repoUrl && (
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between pt-2 border-t border-current/20 gap-2">
+                  <span className="font-mono text-[11px] font-black tracking-[0.1em] uppercase group-hover:translate-x-1 transition-transform">
+                    {UI_COPY.projects.inspectCase[locale]}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {project.liveUrl && (
                       <a
-                        href={site.repoUrl}
+                        href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[10px] font-bold uppercase text-neutral-300 hover:text-white underline underline-offset-4"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`font-mono text-[10px] font-black uppercase px-2 py-0.5 p5-skew-box transition-colors ${
+                          project.featured
+                            ? 'bg-black text-white hover:bg-neutral-800'
+                            : 'bg-white text-black hover:bg-neutral-200'
+                        }`}
                       >
-                        GitHub ↗
+                        {UI_COPY.projects.liveSite[locale]}
                       </a>
                     )}
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`font-mono text-[10px] font-bold uppercase underline underline-offset-4 ${
+                        project.featured
+                          ? 'text-black hover:text-neutral-600'
+                          : 'text-neutral-300 hover:text-white'
+                      }`}
+                    >
+                      GitHub ↗
+                    </a>
                   </div>
                 </div>
               </article>
             ))}
           </div>
-        </section>
-      )}
-
-      {/* Lightbox Modal for Website Showcase Screenshots */}
-      {previewItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setPreviewItem(null)}
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-w-4xl w-full bg-[#101010] border-2 border-white shadow-[8px_8px_0_#ffffff] overflow-hidden"
-          >
-            <div className="flex items-center justify-between px-4 py-3 border-b-2 border-white bg-black">
-              <span className="font-display text-lg uppercase tracking-wide text-white">
-                {previewItem.title}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPreviewItem(null)}
-                className="bg-white text-black p-1 cursor-pointer hover:bg-neutral-200"
-                aria-label="Close preview"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <img
-              src={previewItem.screenshotSrc}
-              alt={previewItem.title}
-              className="w-full max-h-[75vh] object-contain bg-black"
-            />
-          </div>
-        </div>
+        </>
       )}
     </div>
   );
@@ -705,6 +621,19 @@ export function ResearchDossier({
                         className="inline-flex items-center gap-1 font-mono text-[11px] font-black uppercase border-2 border-black bg-white text-black px-3 py-1 p5-skew-box hover:bg-black hover:text-white transition-colors"
                       >
                         <span>{UI_COPY.research.openDoi[locale]}</span>
+                      </a>
+                    )}
+                    {pub.liveUrl && (
+                      <a
+                        href={pub.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => p5Sfx.playHover()}
+                        onClick={() => p5Sfx.playClick()}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-black uppercase bg-black text-white px-3 py-1 p5-skew-box hover:bg-neutral-800 transition-colors"
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>{UI_COPY.projects.liveSite[locale]}</span>
                       </a>
                     )}
                     {pub.pdfUrl && (

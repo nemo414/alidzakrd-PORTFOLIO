@@ -94,11 +94,13 @@ const FRAGMENT_SHADER = /* glsl */ `
 export function CenterHybridPortrait({
   locale,
   isActive,
+  machineHudOpen = false,
   onSelect,
   onTriggerCallingCard,
 }: {
   locale: Locale;
   isActive: boolean;
+  machineHudOpen?: boolean;
   onSelect: () => void;
   onTriggerCallingCard?: () => void;
 }) {
@@ -298,6 +300,40 @@ export function CenterHybridPortrait({
           <meshStandardMaterial color="#f2f2f2" metalness={0.78} roughness={0.22} />
         </mesh>
       </group>
+
+      {/* The Machine (Person of Interest) Yellow Face-Tracking Reticle in 3D */}
+      {machineHudOpen && (
+        <group position={[0, 0.3, 0.032]}>
+          {/* 4 Iconic Yellow Corner Brackets tightly framing the face (0.94 x 0.96) */}
+          {[
+            { x: -0.47, y: 0.48, sx: 1, sy: -1 },
+            { x: 0.47, y: 0.48, sx: -1, sy: -1 },
+            { x: -0.47, y: -0.48, sx: 1, sy: 1 },
+            { x: 0.47, y: -0.48, sx: -1, sy: 1 },
+          ].map((c, idx) => (
+            <group key={idx} position={[c.x, c.y, 0]}>
+              <mesh position={[c.sx * 0.095, 0, 0]} raycast={() => null}>
+                <planeGeometry args={[0.19, 0.024]} />
+                <meshBasicMaterial color="#facc15" />
+              </mesh>
+              <mesh position={[0, c.sy * 0.095, 0]} raycast={() => null}>
+                <planeGeometry args={[0.024, 0.19]} />
+                <meshBasicMaterial color="#facc15" />
+              </mesh>
+            </group>
+          ))}
+          <Html
+            center
+            position={[0, 0.59, 0.02]}
+            distanceFactor={5.2}
+            style={{ pointerEvents: 'none' }}
+          >
+            <div className="bg-black/90 border border-[#facc15] px-2 py-0.5 font-mono text-[9px] font-black tracking-[0.12em] text-[#facc15] whitespace-nowrap uppercase">
+              ADMIN // RELEVANT
+            </div>
+          </Html>
+        </group>
+      )}
 
       {/* 100% Black & White Persona 5 Callout Ribbon (only when hovered or active) */}
       {showRibbon && (

@@ -474,6 +474,48 @@ export function createStickyNoteTexture(variant: StickyVariant): THREE.CanvasTex
   return finalizeTexture(canvas, true);
 }
 
+export function createStickyBackTexture(variant: StickyVariant): THREE.CanvasTexture {
+  const s = 384;
+  const canvas = document.createElement('canvas');
+  canvas.width = s;
+  canvas.height = s;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#141414';
+  ctx.fillRect(0, 0, s, s);
+
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(18, 18, s - 36, s - 36);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(32, 36, s - 64, 40);
+  ctx.fillStyle = '#000000';
+  ctx.font = 'bold 20px monospace';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SECRET NOTE // FLIPPED', 44, 56);
+
+  const lines: Record<StickyVariant, string[]> = {
+    amm: ['x * y = k never lies.', '', 'Hint: type "joker"', 'on your keyboard.'],
+    benford: ['First digit = 1', 'appears 30.1% of time.', '', 'Press [M] for HUD.'],
+    lob: ['Zero-alloc hot path.', 'O(1) cancel & match.', '', 'Click the lamp above!'],
+    pln: ['Palembang Grid Ops', 'System Analyst mode.', '', 'Click pin #00 5x!'],
+    unsri: ['You actually flipped', 'a sticky note. Respect.', '', 'Click frame corner!'],
+  };
+
+  ctx.fillStyle = '#f2f2f2';
+  ctx.font = 'bold 24px monospace';
+  lines[variant].forEach((line, idx) => {
+    ctx.fillText(line, 36, 132 + idx * 44);
+  });
+
+  ctx.fillStyle = '#9a9a9a';
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText('CLICK AGAIN TO FLIP BACK', 36, 336);
+
+  return finalizeTexture(canvas, true);
+}
+
 export function createBackgroundClippingTexture(variant: number): THREE.CanvasTexture {
   const w = 480;
   const h = 360;

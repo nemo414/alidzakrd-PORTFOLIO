@@ -6,8 +6,11 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Download,
+  Globe,
   Mail,
   Send,
+  X,
 } from 'lucide-react';
 import {
   EXPERIENCES,
@@ -16,10 +19,12 @@ import {
   PUBLICATIONS,
   SKILL_GROUPS,
   UI_COPY,
+  WEB_SHOWCASE,
   type Locale,
   type NodeId,
   type ProjectDomain,
   type ProjectItem,
+  type WebsiteShowcaseItem,
 } from '@/data/portfolio';
 import {
   P5Heading,
@@ -315,17 +320,32 @@ function CaseStudyView({
           ))}
         </div>
 
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onMouseEnter={() => p5Sfx.playHover()}
-          onClick={() => p5Sfx.playClick()}
-          className="inline-flex items-center gap-2 bg-white text-black border-2 border-black px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white hover:border-white transition-colors"
-        >
-          <span>{UI_COPY.projects.viewRepo[locale]}</span>
-          <ArrowUpRight className="w-4 h-4" />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => p5Sfx.playHover()}
+              onClick={() => p5Sfx.playClick()}
+              className="inline-flex items-center gap-2 bg-black text-white border-2 border-white px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-white hover:text-black transition-colors"
+            >
+              <Globe className="w-4 h-4" />
+              <span>{UI_COPY.projects.liveSite[locale]}</span>
+            </a>
+          )}
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => p5Sfx.playHover()}
+            onClick={() => p5Sfx.playClick()}
+            className="inline-flex items-center gap-2 bg-white text-black border-2 border-black px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white hover:border-white transition-colors"
+          >
+            <span>{UI_COPY.projects.viewRepo[locale]}</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -341,6 +361,7 @@ export function ProjectsDossier({
   onSelectCase: (slug: string | null) => void;
 }) {
   const [domain, setDomain] = useState<ProjectDomain>('all');
+  const [previewItem, setPreviewItem] = useState<WebsiteShowcaseItem | null>(null);
 
   const selectedProject = useMemo(
     () => (selectedSlug ? PROJECTS.find((p) => p.slug === selectedSlug) ?? null : null),
@@ -461,27 +482,157 @@ export function ProjectsDossier({
               ))}
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-current/20">
+            <div className="flex items-center justify-between pt-2 border-t border-current/20 gap-2">
               <span className="font-mono text-[11px] font-black tracking-[0.1em] uppercase group-hover:translate-x-1 transition-transform">
                 {UI_COPY.projects.inspectCase[locale]}
               </span>
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className={`font-mono text-[10px] font-bold uppercase underline underline-offset-4 ${
-                  project.featured
-                    ? 'text-black hover:text-neutral-600'
-                    : 'text-neutral-300 hover:text-white'
-                }`}
-              >
-                GitHub ↗
-              </a>
+              <div className="flex items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`font-mono text-[10px] font-black uppercase px-2 py-0.5 p5-skew-box transition-colors ${
+                      project.featured
+                        ? 'bg-black text-white hover:bg-neutral-800'
+                        : 'bg-white text-black hover:bg-neutral-200'
+                    }`}
+                  >
+                    {UI_COPY.projects.liveSite[locale]}
+                  </a>
+                )}
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className={`font-mono text-[10px] font-bold uppercase underline underline-offset-4 ${
+                    project.featured
+                      ? 'text-black hover:text-neutral-600'
+                      : 'text-neutral-300 hover:text-white'
+                  }`}
+                >
+                  GitHub ↗
+                </a>
+              </div>
             </div>
           </article>
         ))}
       </div>
+
+      {/* Deployed Website Screenshot Showcase */}
+      {WEB_SHOWCASE.length > 0 && (
+        <section className="space-y-4 pt-4">
+          <div className="font-mono text-xs font-black tracking-[0.14em] text-neutral-400 uppercase">
+            {'// '}
+            {UI_COPY.projects.showcaseHeading[locale]}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {WEB_SHOWCASE.map((site) => (
+              <article
+                key={site.id}
+                className="bg-[#101010] border-2 border-white shadow-[5px_5px_0_#ffffff] flex flex-col overflow-hidden"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    p5Sfx.playClick();
+                    setPreviewItem(site);
+                  }}
+                  className="group relative aspect-[16/10] w-full bg-black overflow-hidden border-b-2 border-white cursor-pointer text-left"
+                >
+                  <img
+                    src={site.screenshotSrc}
+                    alt={site.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-2 right-2 bg-black/90 text-white border border-white px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider">
+                    ZOOM ↗
+                  </span>
+                </button>
+                <div className="p-4 flex flex-col gap-3 flex-1">
+                  <div>
+                    <h4 className="font-display text-xl uppercase tracking-wide text-white leading-tight">
+                      {site.title}
+                    </h4>
+                    <p className="text-xs text-neutral-300 mt-1 leading-relaxed">
+                      {site.subtitle[locale]}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mt-auto">
+                    {site.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-[10px] font-bold px-2 py-0.5 border border-neutral-600 text-neutral-300 uppercase"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/20 gap-2">
+                    <a
+                      href={site.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => p5Sfx.playHover()}
+                      onClick={() => p5Sfx.playClick()}
+                      className="inline-flex items-center gap-1.5 bg-white text-black px-3 py-1 p5-skew-box font-mono text-[11px] font-black uppercase hover:bg-neutral-200 transition-colors"
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      <span>{UI_COPY.projects.liveSite[locale]}</span>
+                    </a>
+                    {site.repoUrl && (
+                      <a
+                        href={site.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[10px] font-bold uppercase text-neutral-300 hover:text-white underline underline-offset-4"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Lightbox Modal for Website Showcase Screenshots */}
+      {previewItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPreviewItem(null)}
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-4xl w-full bg-[#101010] border-2 border-white shadow-[8px_8px_0_#ffffff] overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b-2 border-white bg-black">
+              <span className="font-display text-lg uppercase tracking-wide text-white">
+                {previewItem.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPreviewItem(null)}
+                className="bg-white text-black p-1 cursor-pointer hover:bg-neutral-200"
+                aria-label="Close preview"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <img
+              src={previewItem.screenshotSrc}
+              alt={previewItem.title}
+              className="w-full max-h-[75vh] object-contain bg-black"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -543,18 +694,46 @@ export function ResearchDossier({
                       </span>
                     ))}
                   </div>
-                  {pub.relatedProjectSlug && onOpenProject && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        p5Sfx.playSlash();
-                        onOpenProject(pub.relatedProjectSlug!);
-                      }}
-                      className="font-mono text-[11px] font-black uppercase bg-black text-white px-3 py-1 p5-skew-box cursor-pointer hover:bg-neutral-800 transition-colors"
-                    >
-                      {UI_COPY.research.openRelated[locale]}
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {pub.doiUrl && (
+                      <a
+                        href={pub.doiUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => p5Sfx.playHover()}
+                        onClick={() => p5Sfx.playClick()}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-black uppercase border-2 border-black bg-white text-black px-3 py-1 p5-skew-box hover:bg-black hover:text-white transition-colors"
+                      >
+                        <span>{UI_COPY.research.openDoi[locale]}</span>
+                      </a>
+                    )}
+                    {pub.pdfUrl && (
+                      <a
+                        href={pub.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        download
+                        onMouseEnter={() => p5Sfx.playHover()}
+                        onClick={() => p5Sfx.playClick()}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-black uppercase bg-black text-white px-3 py-1 p5-skew-box hover:bg-neutral-800 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>{UI_COPY.research.downloadPdf[locale]}</span>
+                      </a>
+                    )}
+                    {pub.relatedProjectSlug && onOpenProject && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          p5Sfx.playSlash();
+                          onOpenProject(pub.relatedProjectSlug!);
+                        }}
+                        className="font-mono text-[11px] font-black uppercase bg-black text-white px-3 py-1 p5-skew-box cursor-pointer hover:bg-neutral-800 transition-colors"
+                      >
+                        {UI_COPY.research.openRelated[locale]}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             </article>
@@ -692,6 +871,9 @@ export function ContactDossier({ locale }: { locale: Locale }) {
     { label: 'LINKEDIN', value: '/in/alidzaki', href: IDENTITY.linkedinUrl },
     { label: 'GITHUB', value: 'nemo414', href: IDENTITY.githubUrl },
     { label: 'CODEFORCES', value: 'alidzakrd', href: IDENTITY.codeforcesUrl },
+    ...(IDENTITY.kaggleUrl
+      ? [{ label: 'KAGGLE', value: IDENTITY.kaggleHandle || 'kaggle', href: IDENTITY.kaggleUrl }]
+      : []),
   ];
 
   return (

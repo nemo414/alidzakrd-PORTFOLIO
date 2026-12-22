@@ -283,6 +283,7 @@ export function PortfolioApp() {
               scrollProgressRef={scrollProgressRef}
               activeStop={activeStop}
               paused={!preloaderDone || openDossier !== null}
+              freezeCanvas={preloaderDone && openDossier !== null}
               onActiveStopChange={setActiveStop}
               onSelectNode={handleSelectBoardNode}
               onSceneReady={handleSceneReady}

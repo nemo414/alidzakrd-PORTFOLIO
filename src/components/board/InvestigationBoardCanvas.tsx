@@ -150,6 +150,7 @@ export default function InvestigationBoardCanvas({
   scrollProgressRef,
   activeStop,
   paused,
+  freezeCanvas,
   onActiveStopChange,
   onSelectNode,
   onSceneReady,
@@ -159,6 +160,7 @@ export default function InvestigationBoardCanvas({
   scrollProgressRef: MutableRefObject<number>;
   activeStop: CameraStopId;
   paused: boolean;
+  freezeCanvas: boolean;
   onActiveStopChange: (stop: CameraStopId) => void;
   onSelectNode: (nodeId: NodeId) => void;
   onSceneReady: () => void;
@@ -177,7 +179,8 @@ export default function InvestigationBoardCanvas({
     <WebGLErrorBoundary locale={locale} onFallback2D={onFallback2D}>
       <Canvas
         shadows
-        dpr={[1, 2]}
+        frameloop={freezeCanvas ? 'never' : 'always'}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0.15, 9.65], fov: 42, near: 0.1, far: 60 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onCreated={() => {

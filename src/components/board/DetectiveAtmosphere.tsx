@@ -303,7 +303,7 @@ export function DetectiveAtmosphere() {
         decay={1.45}
         color="#ffdfae"
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={[512, 512]}
         shadow-bias={-0.0005}
       />
       {/* Gentle front ambient & cool rim fill so every card stays crisply legible */}

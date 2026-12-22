@@ -25,14 +25,17 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uPlaneAspect;
   varying vec2 vUv;
 
-  vec2 containCenterUv(vec2 uv, float texAspect, float planeAspect, float fillScale) {
-    vec2 p = (uv - 0.5) / fillScale;
+  vec2 coverTopUv(vec2 uv, float texAspect, float planeAspect) {
+    vec2 outUv = uv;
     if (texAspect > planeAspect) {
-      p.y *= texAspect / planeAspect;
+      float scale = planeAspect / texAspect;
+      outUv.x = (uv.x - 0.5) * scale + 0.5;
     } else {
-      p.x *= planeAspect / texAspect;
+      float scale = texAspect / planeAspect;
+      // Anchor slightly toward top so head/hair never clip
+      outUv.y = 1.0 - (1.0 - uv.y) * scale;
     }
-    return p + 0.5;
+    return outUv;
   }
 
   vec2 fitBottomUv(vec2 uv, float texAspect, float planeAspect) {
@@ -54,18 +57,9 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    // --- STATE 0: Default Anonymous Persona 5 Monochrome ---
-    float anonDist = length((vUv - vec2(0.5, 0.52)) * vec2(1.1, 1.15));
-    vec3 anonBg = srgbToLinear(
-      mix(vec3(0.95, 0.94, 0.91), vec3(0.84, 0.82, 0.78), smoothstep(0.15, 0.95, anonDist))
-    );
-    vec2 uvAnon = containCenterUv(vUv, uAnonAspect, uPlaneAspect, 0.91);
-    vec4 anonSample = (uvAnon.x >= 0.0 && uvAnon.x <= 1.0 && uvAnon.y >= 0.0 && uvAnon.y <= 1.0)
-      ? texture2D(uTexAnon, uvAnon)
-      : vec4(0.0);
-    // Keep strictly monochrome (anonSample.rgb is already linear from SRGBColorSpace texture)
-    float anonLum = dot(anonSample.rgb, vec3(0.2126, 0.7152, 0.0722));
-    vec3 stateAnon = mix(anonBg, vec3(anonLum), smoothstep(0.05, 0.95, anonSample.a));
+    // --- STATE 0: Default Persona 5 Portrait (Full-bleed Cover) ---
+    vec2 uvAnon = coverTopUv(vUv, uAnonAspect, uPlaneAspect);
+    vec3 stateAnon = texture2D(uTexAnon, clamp(uvAnon, 0.0, 1.0)).rgb;
 
     // --- STATE 1: Hover Reveal — Full Natural Original Color Photo ---
     float realDist = length((vUv - vec2(0.5, 0.54)) * vec2(1.15, 1.1));
@@ -110,6 +104,8 @@ export function CenterHybridPortrait({
   const groupRef = useRef<THREE.Group>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const [hovered, setHovered] = useState(false);
+  const [touchRevealed, setTouchRevealed] = useState(false);
+  const lastPointerTypeRef = useRef<string>('mouse');
 
   const [texAnon, texReal] = useTexture(
     ['/images/anon-p5-mono.png', '/images/admin-face-cutout.png'],
@@ -166,8 +162,9 @@ export function CenterHybridPortrait({
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
-    // Reveal clean bright real B&W face strictly on hover
-    const targetReveal = hovered ? 1 : 0;
+    // Reveal real photo on desktop hover OR mobile 1st tap
+    const isRevealed = hovered || touchRevealed;
+    const targetReveal = isRevealed ? 1 : 0;
 
     if (materialRef.current) {
       const current = materialRef.current.uniforms.uReveal.value as number;
@@ -179,8 +176,8 @@ export function CenterHybridPortrait({
     }
 
     if (groupRef.current) {
-      const targetZ = cfg.position[2] + (hovered ? 0.14 : isActive ? 0.08 : 0);
-      const targetScale = hovered ? 1.04 : isActive ? 1.02 : 1.0;
+      const targetZ = cfg.position[2] + (isRevealed ? 0.14 : isActive ? 0.08 : 0);
+      const targetScale = isRevealed ? 1.04 : isActive ? 1.02 : 1.0;
       groupRef.current.position.z = THREE.MathUtils.lerp(
         groupRef.current.position.z,
         targetZ,
@@ -202,24 +199,40 @@ export function CenterHybridPortrait({
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
+    const isTouch =
+      lastPointerTypeRef.current === 'touch' ||
+      (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches);
+
+    // On mobile/touch: 1st tap reveals real photo via diagonal slash, 2nd tap opens Profile Dossier
+    if (isTouch && !touchRevealed) {
+      p5Sfx.playSlash();
+      setTouchRevealed(true);
+      return;
+    }
+
     p5Sfx.playClick();
     onSelect();
   };
 
-  const showRibbon = isActive || hovered;
+  const showRibbon = isActive || hovered || touchRevealed;
 
   return (
     <group
       ref={groupRef}
       position={[cfg.position[0], cfg.position[1], cfg.position[2]]}
       rotation={[0, 0, cfg.rotationZ]}
+      onPointerDown={(e) => {
+        lastPointerTypeRef.current = e.pointerType || 'mouse';
+      }}
       onPointerOver={(e) => {
         e.stopPropagation();
+        if (e.pointerType === 'touch') return;
         if (!hovered) p5Sfx.playHover();
         setHovered(true);
       }}
       onPointerOut={(e) => {
         e.stopPropagation();
+        if (e.pointerType === 'touch') return;
         setHovered(false);
       }}
       onClick={handleClick}
@@ -281,7 +294,11 @@ export function CenterHybridPortrait({
         >
           <div className="p-[2px] bg-white p5-skew-box shadow-[4px_4px_0_#000] select-none">
             <div className="bg-black text-white px-3.5 py-1 p5-skew-box font-mono text-[11px] font-black tracking-[0.11em] whitespace-nowrap uppercase">
-              {NODE_LABELS.profile.ribbon[locale]}
+              {touchRevealed
+                ? locale === 'en'
+                  ? 'TAP AGAIN // OPEN PROFILE ›'
+                  : 'TAP LAGI // BUKA PROFIL ›'
+                : NODE_LABELS.profile.ribbon[locale]}
             </div>
           </div>
         </Html>

@@ -52,6 +52,7 @@ export interface WebsiteShowcaseItem {
   screenshotSrc: string;
   liveUrl?: string;
   repoUrl?: string;
+  isMobile?: boolean;
   stack: string[];
 }
 
@@ -655,6 +656,53 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: 'code-of-the-mystery',
+    caseCode: 'FILE-09',
+    title: 'Code of the Mystery',
+    subtitle: {
+      en: 'Gamified Coding RPG Mobile Application (Kotlin Android)',
+      id: 'Aplikasi Mobile RPG Belajar Pemrograman (Kotlin Android)',
+    },
+    year: '2026',
+    featured: false,
+    domains: ['software'],
+    primaryLanguage: 'Kotlin',
+    stack: ['Kotlin', 'Android SDK', 'Gamification', 'RPG Progression', 'Mobile UI'],
+    repoUrl: 'https://github.com/akira4n/code-of-the-mistery',
+    badgeLabel: {
+      en: 'ANDROID // KOTLIN',
+      id: 'ANDROID // KOTLIN',
+    },
+    summary: {
+      en: 'Story-driven Android RPG game built in Kotlin that teaches programming logic (such as Python branching if/elif/else) through 7 interactive chapters, XP leveling, badges, loadouts, and leaderboards.',
+      id: 'Game RPG Android berbasis cerita yang dibangun dengan Kotlin untuk melatih logika pemrograman (seperti percabangan if/elif/else) melalui 7 chapter interaktif, sistem XP, badge, loadout, dan peringkat.',
+    },
+    problem: {
+      en: 'Introductory programming exercises often feel dry and disconnected; wrapping core logic drills inside an RPG mission loop improves learner retention and motivation.',
+      id: 'Latihan dasar pemrograman sering terasa kaku; membungkus latihan logika inti ke dalam alur misi RPG membantu meningkatkan retensi dan motivasi belajar.',
+    },
+    architecture: {
+      en: [
+        'Native Kotlin Android application featuring player progression (levels, XP bars, points, leaderboard ranks, and unlockable badges).',
+        'Structured 7-chapter campaign map with active mission briefings, in-app Codex reference, item loadouts, and reward redemption screens.',
+      ],
+      id: [
+        'Aplikasi Android native berbasis Kotlin dengan sistem progresi pemain (level, XP bar, poin, peringkat, dan koleksi badge).',
+        'Peta kampanye 7 chapter terstruktur lengkap dengan briefing misi aktif, referensi Codex, slot loadout item, dan halaman redeem hadiah.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Collaborative Kotlin Android game project with dark cyberpunk-mystery mobile UI.',
+        'Open-source team repository available on GitHub.',
+      ],
+      id: [
+        'Proyek kolaborasi game Android Kotlin dengan antarmuka mobile bertema misteri-cyberpunk.',
+        'Repositori tim terbuka tersedia di GitHub.',
+      ],
+    },
+  },
 ];
 
 export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
@@ -766,6 +814,21 @@ export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
     },
     screenshotSrc: '/images/showcase/birthday-20th.png',
     stack: ['Frontend', 'Interactive UI', 'Scroll Storytelling', 'CSS Motion'],
+  },
+  {
+    id: 'code-of-the-mystery',
+    code: 'APP-09',
+    title: 'Code of the Mystery',
+    domain: 'github.com/akira4n/code-of-the-mistery',
+    role: { en: 'Contributor · Android', id: 'Kontributor · Android' },
+    subtitle: {
+      en: 'Gamified Kotlin Android RPG app for learning programming logic through 7 mission chapters, XP progression, Codex reference, item loadouts, and rankings.',
+      id: 'Aplikasi RPG Android berbasis Kotlin untuk belajar logika pemrograman melalui 7 chapter misi, progresi XP, referensi Codex, loadout item, dan peringkat.',
+    },
+    screenshotSrc: '/images/showcase/code-of-the-mystery.png',
+    repoUrl: 'https://github.com/akira4n/code-of-the-mistery',
+    isMobile: true,
+    stack: ['Kotlin', 'Android', 'RPG Game', 'Gamification'],
   },
 ];
 
@@ -911,7 +974,7 @@ export const NODE_LABELS: Record<
     index: '03',
     short: { en: 'PROJECTS', id: 'PROYEK' },
     title: { en: 'Project Case Files', id: 'Berkas Kasus Proyek' },
-    ribbon: { en: 'CASE FILES // 08 ›', id: 'BERKAS PROYEK // 08 ›' },
+    ribbon: { en: 'CASE FILES // 09 ›', id: 'BERKAS PROYEK // 09 ›' },
     cardSubtitle: { en: 'QUANT · DS · SOFTWARE', id: 'QUANT · DS · SOFTWARE' },
   },
   research: {
@@ -985,7 +1048,7 @@ export const UI_COPY = {
     liveSite: { en: 'LIVE SITE ↗', id: 'BUKA WEBSITE ↗' },
     showcaseHeading: { en: 'DEPLOYED WEBSITE SHOWCASE', id: 'SHOWCASE WEBSITE TERDEPLOY' },
     tabCaseFiles: { en: 'CASE FILES', id: 'BERKAS KASUS' },
-    tabWebShowcase: { en: 'WEB SHOWCASE', id: 'SHOWCASE WEB' },
+    tabWebShowcase: { en: 'VISUAL SHOWCASE', id: 'SHOWCASE VISUAL' },
     openFolder: { en: 'OPEN FOLDER ›', id: 'BUKA BERKAS ›' },
     backToFolders: { en: '‹ ALL FOLDERS', id: '‹ SEMUA BERKAS' },
     folderHint: {

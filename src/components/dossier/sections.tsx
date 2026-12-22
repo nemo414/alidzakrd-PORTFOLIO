@@ -736,6 +736,8 @@ export function ResearchDossier({
           <img
             src={KAGGLE_HIGHLIGHT.screenshotSrc}
             alt={`Kaggle ${KAGGLE_HIGHLIGHT.competition} Leaderboard Rank ${KAGGLE_HIGHLIGHT.rank}`}
+            loading="lazy"
+            decoding="async"
             className="w-full max-h-[280px] object-cover object-center"
           />
         </div>

@@ -111,6 +111,8 @@ function DetectiveFolderCard({
               <img
                 src={site.screenshotSrc}
                 alt={site.title}
+                loading="lazy"
+                decoding="async"
                 className={
                   site.isMobile
                     ? 'h-full w-auto object-contain'
@@ -279,6 +281,7 @@ export function WebsiteFoldersShowcase({ locale }: { locale: Locale }) {
                 <img
                   src={openedSite.screenshotSrc}
                   alt={openedSite.title}
+                  decoding="async"
                   className={
                     openedSite.isMobile
                       ? 'max-h-[470px] w-auto object-contain rounded-2xl border-2 border-white/30 shadow-[0_12px_32px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.02]'

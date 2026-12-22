@@ -74,7 +74,7 @@ function DetectiveFolderCard({
           <div className="absolute -top-7 left-0 flex items-center gap-2 bg-white text-black border-2 border-white px-3.5 py-1 font-mono text-[10px] font-black tracking-[0.14em] uppercase">
             <span>{site.code}</span>
             <span className="opacity-50">{'//'}</span>
-            <span>LIVE</span>
+            <span>{site.liveUrl ? 'LIVE' : 'ARCHIVE'}</span>
           </div>
 
           {/* Subtle back-cover halftone */}
@@ -242,7 +242,7 @@ export function WebsiteFoldersShowcase({ locale }: { locale: Locale }) {
                     <span className="w-2.5 h-2.5 border border-black inline-block" />
                   </div>
                   <span className="font-mono text-xs font-black truncate">
-                    https://{openedSite.domain}
+                    {openedSite.liveUrl ? `https://${openedSite.domain}` : openedSite.domain}
                   </span>
                 </div>
 
@@ -293,18 +293,35 @@ export function WebsiteFoldersShowcase({ locale }: { locale: Locale }) {
                     ))}
                   </div>
 
-                  <a
-                    href={openedSite.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => p5Sfx.playHover()}
-                    onClick={() => p5Sfx.playClick()}
-                    className="inline-flex items-center gap-2 bg-white text-black border-2 border-black px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white hover:border-white transition-colors"
-                  >
-                    <Globe className="w-4 h-4" />
-                    <span>{UI_COPY.projects.liveSite[locale]}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {openedSite.liveUrl && (
+                      <a
+                        href={openedSite.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => p5Sfx.playHover()}
+                        onClick={() => p5Sfx.playClick()}
+                        className="inline-flex items-center gap-2 bg-white text-black border-2 border-black px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white hover:border-white transition-colors"
+                      >
+                        <Globe className="w-4 h-4" />
+                        <span>{UI_COPY.projects.liveSite[locale]}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                    {openedSite.repoUrl && (
+                      <a
+                        href={openedSite.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => p5Sfx.playHover()}
+                        onClick={() => p5Sfx.playClick()}
+                        className="inline-flex items-center gap-2 bg-black text-white border-2 border-white px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-white hover:text-black transition-colors"
+                      >
+                        <span>{UI_COPY.projects.viewRepo[locale]}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -334,14 +351,16 @@ export function WebsiteFoldersShowcase({ locale }: { locale: Locale }) {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <a
-                  href={openedSite.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 bg-white text-black px-3 py-1 font-mono text-[10px] font-black uppercase hover:bg-neutral-200"
-                >
-                  <span>{UI_COPY.projects.liveSite[locale]}</span>
-                </a>
+                {openedSite.liveUrl && (
+                  <a
+                    href={openedSite.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 bg-white text-black px-3 py-1 font-mono text-[10px] font-black uppercase hover:bg-neutral-200"
+                  >
+                    <span>{UI_COPY.projects.liveSite[locale]}</span>
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => setZoomed(false)}

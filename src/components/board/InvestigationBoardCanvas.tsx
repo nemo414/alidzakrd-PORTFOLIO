@@ -155,6 +155,9 @@ export default function InvestigationBoardCanvas({
   onSelectNode,
   onSceneReady,
   onFallback2D,
+  onTriggerCallingCard,
+  onTriggerMachineHud,
+  onTriggerChibi,
 }: {
   locale: Locale;
   scrollProgressRef: MutableRefObject<number>;
@@ -165,6 +168,9 @@ export default function InvestigationBoardCanvas({
   onSelectNode: (nodeId: NodeId) => void;
   onSceneReady: () => void;
   onFallback2D: () => void;
+  onTriggerCallingCard?: () => void;
+  onTriggerMachineHud?: () => void;
+  onTriggerChibi?: () => void;
 }) {
   const [hoveredNode, setHoveredNode] = useState<NodeId | null>(null);
   const activeStopRef = useRef<CameraStopId>(activeStop);
@@ -198,7 +204,10 @@ export default function InvestigationBoardCanvas({
           paused={paused}
         />
 
-        <DetectiveAtmosphere />
+        <DetectiveAtmosphere
+          onTriggerMachineHud={onTriggerMachineHud}
+          onTriggerChibi={onTriggerChibi}
+        />
 
         <BoardStrings activeNode={activeNode} hoveredNode={hoveredNode} />
 
@@ -207,6 +216,7 @@ export default function InvestigationBoardCanvas({
             locale={locale}
             isActive={activeNode === 'profile'}
             onSelect={() => onSelectNode('profile')}
+            onTriggerCallingCard={onTriggerCallingCard}
           />
         </Suspense>
 

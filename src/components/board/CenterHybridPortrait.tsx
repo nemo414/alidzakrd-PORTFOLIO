@@ -95,10 +95,12 @@ export function CenterHybridPortrait({
   locale,
   isActive,
   onSelect,
+  onTriggerCallingCard,
 }: {
   locale: Locale;
   isActive: boolean;
   onSelect: () => void;
+  onTriggerCallingCard?: () => void;
 }) {
   const cfg = BOARD_NODES.profile;
   const groupRef = useRef<THREE.Group>(null);
@@ -106,6 +108,7 @@ export function CenterHybridPortrait({
   const [hovered, setHovered] = useState(false);
   const [touchRevealed, setTouchRevealed] = useState(false);
   const lastPointerTypeRef = useRef<string>('mouse');
+  const pinClicksRef = useRef(0);
 
   const [texAnon, texReal] = useTexture(
     ['/images/anon-p5-mono.png', '/images/admin-face-cutout.png'],
@@ -272,8 +275,20 @@ export function CenterHybridPortrait({
         <meshStandardMaterial map={captionTexture} roughness={0.9} />
       </mesh>
 
-      {/* Top metallic push-pin */}
-      <group position={[cfg.pinOffset[0], cfg.pinOffset[1], 0.035]}>
+      {/* Top metallic push-pin (Click 5x for secret Calling Card Easter Egg #2) */}
+      <group
+        position={[cfg.pinOffset[0], cfg.pinOffset[1], 0.035]}
+        onClick={(e) => {
+          e.stopPropagation();
+          p5Sfx.playClick();
+          pinClicksRef.current += 1;
+          if (pinClicksRef.current >= 5) {
+            pinClicksRef.current = 0;
+            p5Sfx.playSlash();
+            onTriggerCallingCard?.();
+          }
+        }}
+      >
         <mesh castShadow rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.065, 0.075, 0.055, 20]} />
           <meshStandardMaterial color="#cfcfcf" metalness={0.82} roughness={0.28} />

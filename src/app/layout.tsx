@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Ali Dzaki',
   description:
-    'Interactive 3D investigation-board portfolio of Muhammad Ali Dzaki Arridho — Information Systems (UNSRI), Software Developer, Data Science, and Quant Developer.',
+    'Interactive 3D investigation-board portfolio of Muhammad Ali Dzaki Arridho. Information Systems at Universitas Sriwijaya, Software Engineer, System Analyst, and Data Analyst.',
 };
 
 export default function RootLayout({

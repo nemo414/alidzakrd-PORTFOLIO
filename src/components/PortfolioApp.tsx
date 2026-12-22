@@ -10,6 +10,7 @@ import { getNearestStop, getStopTargetT, NODE_ORDER } from '@/lib/cameraPath';
 import { p5Sfx } from '@/lib/sfx';
 import { ChibiPreloader } from './preloader/ChibiPreloader';
 import { PersonaHud } from './hud/PersonaHud';
+import { EasterEggsOverlay } from './hud/EasterEggsOverlay';
 import { DossierOverlay } from './dossier/DossierOverlay';
 import { Mobile2DDossierView } from './dossier/Mobile2DDossierView';
 
@@ -32,6 +33,9 @@ export function PortfolioApp() {
   const [openDossier, setOpenDossier] = useState<NodeId | null>(null);
   const [openCaseSlug, setOpenCaseSlug] = useState<string | null>(null);
   const [sfxMuted, setSfxMuted] = useState(true);
+  const [callingCardOpen, setCallingCardOpen] = useState(false);
+  const [machineHudOpen, setMachineHudOpen] = useState(false);
+  const [chibiVisible, setChibiVisible] = useState(false);
 
   const scrollTrackRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef(0);
@@ -287,6 +291,9 @@ export function PortfolioApp() {
               onActiveStopChange={setActiveStop}
               onSelectNode={handleSelectBoardNode}
               onSceneReady={handleSceneReady}
+              onTriggerCallingCard={() => setCallingCardOpen(true)}
+              onTriggerMachineHud={() => setMachineHudOpen((v) => !v)}
+              onTriggerChibi={() => setChibiVisible(true)}
               onFallback2D={() => {
                 setSceneReady(true);
                 setPreloaderDone(true);
@@ -341,6 +348,23 @@ export function PortfolioApp() {
           onClose={handleCloseDossier}
           onSwitchNode={handleSwitchDossierNode}
           onSelectCase={handleSelectCase}
+        />
+      )}
+
+      {/* 5 Lightweight 3D Board Easter Eggs */}
+      {preloaderDone && (
+        <EasterEggsOverlay
+          locale={locale}
+          active3D={viewMode === '3d' && openDossier === null}
+          callingCardOpen={callingCardOpen}
+          machineHudOpen={machineHudOpen}
+          chibiVisible={chibiVisible}
+          onCloseCallingCard={() => setCallingCardOpen(false)}
+          onToggleMachineHud={() => setMachineHudOpen((v) => !v)}
+          onDismissChibi={() => setChibiVisible(false)}
+          onOpenContact={(node) => handleOpenNode(node, null)}
+          onTriggerCallingCard={() => setCallingCardOpen(true)}
+          onTriggerChibi={() => setChibiVisible(true)}
         />
       )}
 

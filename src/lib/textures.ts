@@ -287,8 +287,8 @@ export function createEvidenceCardTexture(
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(66, 496, 508, 44);
     ctx.fillStyle = '#000000';
-    ctx.font = 'bold 22px monospace';
-    ctx.fillText('6 REPOS  ·  3 FEATURED  ·  GO / PY / SOL', 82, 518);
+    ctx.font = 'bold 21px monospace';
+    ctx.fillText('8 CASES · 8 WEB FILES · GO / PY / TS', 82, 518);
   } else if (nodeId === 'research') {
     // Academic paper cards & Benford histogram
     ctx.fillStyle = '#ffffff';

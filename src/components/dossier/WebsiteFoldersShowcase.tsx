@@ -74,7 +74,7 @@ function DetectiveFolderCard({
           <div className="absolute -top-7 left-0 flex items-center gap-2 bg-white text-black border-2 border-white px-3.5 py-1 font-mono text-[10px] font-black tracking-[0.14em] uppercase">
             <span>{site.code}</span>
             <span className="opacity-50">{'//'}</span>
-            <span>{site.liveUrl ? 'LIVE' : 'ARCHIVE'}</span>
+            <span>{site.liveUrl ? 'LIVE' : site.isMobile ? 'ANDROID' : 'ARCHIVE'}</span>
           </div>
 
           {/* Subtle back-cover halftone */}
@@ -107,11 +107,15 @@ function DetectiveFolderCard({
             </div>
 
             {/* Unfiltered, 100% Original Full-Color Screenshot */}
-            <div className="relative w-full h-[calc(100%-22px)] bg-black overflow-hidden">
+            <div className="relative w-full h-[calc(100%-22px)] bg-[#0b0b0b] overflow-hidden flex items-center justify-center">
               <img
                 src={site.screenshotSrc}
                 alt={site.title}
-                className="w-full h-full object-cover object-top"
+                className={
+                  site.isMobile
+                    ? 'h-full w-auto object-contain'
+                    : 'w-full h-full object-cover object-top'
+                }
               />
             </div>
           </motion.div>
@@ -259,19 +263,27 @@ export function WebsiteFoldersShowcase({ locale }: { locale: Locale }) {
                 </button>
               </div>
 
-              {/* 100% Full Original-Color Website Screenshot */}
+              {/* 100% Full Original-Color Website / Mobile Screenshot */}
               <button
                 type="button"
                 onClick={() => {
                   p5Sfx.playClick();
                   setZoomed(true);
                 }}
-                className="group relative block w-full aspect-[16/10] bg-black overflow-hidden cursor-zoom-in border-b-2 border-white"
+                className={`group relative w-full bg-[#0b0b0b] overflow-hidden cursor-zoom-in border-b-2 border-white ${
+                  openedSite.isMobile
+                    ? 'flex items-center justify-center py-6 max-h-[520px]'
+                    : 'block aspect-[16/10]'
+                }`}
               >
                 <img
                   src={openedSite.screenshotSrc}
                   alt={openedSite.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+                  className={
+                    openedSite.isMobile
+                      ? 'max-h-[470px] w-auto object-contain rounded-2xl border-2 border-white/30 shadow-[0_12px_32px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.02]'
+                      : 'w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]'
+                  }
                 />
               </button>
 

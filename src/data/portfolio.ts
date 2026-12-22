@@ -27,7 +27,7 @@ export interface ProjectItem {
   domains: Exclude<ProjectDomain, 'all'>[];
   primaryLanguage: string;
   stack: string[];
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
   summary: LocalizedText;
   problem: LocalizedText;
@@ -50,7 +50,7 @@ export interface WebsiteShowcaseItem {
   role: LocalizedText;
   subtitle: LocalizedText;
   screenshotSrc: string;
-  liveUrl: string;
+  liveUrl?: string;
   repoUrl?: string;
   stack: string[];
 }
@@ -560,6 +560,101 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: 'rekagizi-mbg',
+    caseCode: 'FILE-07',
+    title: 'REKAGIZI MBG',
+    subtitle: {
+      en: 'Nutrition Fulfillment Service Management System (SPPG Sungai Selayur 1)',
+      id: 'Sistem Informasi Manajemen SPPG Sungai Selayur 1 (Badan Gizi Nasional)',
+    },
+    year: '2026',
+    featured: false,
+    domains: ['software', 'data-science'],
+    primaryLanguage: 'TypeScript',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'RBAC', 'Management IS'],
+    liveUrl: 'https://makan-bergizi-gratis-nine.vercel.app/',
+    badgeLabel: {
+      en: 'TEAM // WEB IS',
+      id: 'TIM // SIM WEB',
+    },
+    summary: {
+      en: 'Multi-role operations dashboard built for SPPG Sungai Selayur 1 covering 7 operational roles, master data readiness checks, BGN SOP compliance, and activity audit logs.',
+      id: 'Dashboard operasional multi-peran untuk SPPG Sungai Selayur 1 mencakup 7 peran operasional, kesiapan data master, checklist SOP BGN, dan log aktivitas sistem.',
+    },
+    problem: {
+      en: 'Coordinating nutritionists, kitchen leads, accountants, suppliers, distribution teams, and school PICs requires strict master-data tracking and clear role separation.',
+      id: 'Koordinasi ahli gizi, kepala dapur, akuntan, pemasok, tim distribusi, dan guru PIC sekolah memerlukan pelacakan data master yang rapi serta pemisahan peran yang jelas.',
+    },
+    architecture: {
+      en: [
+        'Role-based admin dashboard monitoring active accounts across 7 roles (System Admin, Nutritionist, Accountant, Kitchen Lead, Field Assistant, Distribution Team, School PIC).',
+        'Master data readiness module validating recipient locations, categories, portion standards, ingredients, suppliers, budget parameters, and BGN SOP checklists.',
+        'Automated backup status monitoring, security failed-login counters, and full activity audit trail.',
+      ],
+      id: [
+        'Dashboard admin berbasis peran yang memantau akun aktif di 7 peran (Administrator Sistem, Ahli Gizi, Akuntan, Kepala Dapur, Asisten Lapangan, Tim Distribusi, Guru PIC).',
+        'Modul kelengkapan data master untuk lokasi penerima, kategori, standar porsi, daftar bahan, pemasok, parameter PAGU, dan checklist SOP BGN.',
+        'Pemantauan status backup otomatis, metrik audit keamanan login, serta catatan log aktivitas sistem.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Contributed as Frontend Developer designing and implementing the admin dashboard and operational workflows.',
+        'Deployed on Vercel with real-time master-data completeness indicators.',
+      ],
+      id: [
+        'Berkontribusi sebagai Frontend Developer dalam merancang dan membangun antarmuka dashboard admin serta alur operasional.',
+        'Di-deploy di Vercel dengan indikator kelengkapan data master secara langsung.',
+      ],
+    },
+  },
+  {
+    slug: 'siperla-fasilkom',
+    caseCode: 'FILE-08',
+    title: 'SIPERLA FASILKOM',
+    subtitle: {
+      en: 'Equipment Lending Information System (Faculty of Computer Science)',
+      id: 'Sistem Informasi Peminjaman Peralatan (FASILKOM Universitas Sriwijaya)',
+    },
+    year: '2026',
+    featured: false,
+    domains: ['software'],
+    primaryLanguage: 'TypeScript',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'RBAC', 'Information Systems'],
+    badgeLabel: {
+      en: 'CAMPUS // PORTAL',
+      id: 'KAMPUS // PORTAL',
+    },
+    summary: {
+      en: 'Internal campus equipment lending portal for the Faculty of Computer Science, Universitas Sriwijaya, supporting Logistics & BMN staff role authentication and asset tracking.',
+      id: 'Portal internal peminjaman peralatan Fakultas Ilmu Komputer Universitas Sriwijaya dengan autentikasi peran Logistik & BMN dan manajemen peminjaman aset.',
+    },
+    problem: {
+      en: 'Manual paper-based equipment borrowing across faculty rooms and events makes asset availability hard to track and slows approval workflows.',
+      id: 'Peminjaman peralatan secara manual di lingkungan fakultas menyulitkan pelacakan ketersediaan aset dan memperlambat proses persetujuan.',
+    },
+    architecture: {
+      en: [
+        'Dedicated internal staff portal with role-scoped login (Logistics & BMN and related faculty administration roles).',
+        'Structured inventory borrowing flow built around campus asset management procedures.',
+      ],
+      id: [
+        'Portal internal khusus pengurus dengan login berbasis peran (Logistik & BMN serta peran administrasi fakultas terkait).',
+        'Alur peminjaman inventaris terstruktur mengikuti prosedur pengelolaan aset kampus.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Designed clean split-screen campus portal UI tailored for Faculty of Computer Science operations.',
+        'Documented as part of an applied Information Systems engineering project.',
+      ],
+      id: [
+        'Merancang antarmuka portal kampus split-screen yang bersih untuk operasional Fakultas Ilmu Komputer.',
+        'Terdokumentasi sebagai bagian dari proyek rekayasa Sistem Informasi terapan.',
+      ],
+    },
+  },
 ];
 
 export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
@@ -608,18 +703,85 @@ export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
   {
     id: 'makan-bergizi-gratis',
     code: 'WEB-04',
-    title: 'SIM-MBG SPPG Sungai Selayur 1',
+    title: 'REKAGIZI MBG',
     domain: 'makan-bergizi-gratis-nine.vercel.app',
     role: { en: 'Frontend Developer', id: 'Frontend Developer' },
     subtitle: {
-      en: 'Management information system web interface for Satuan Pelayanan Pemenuhan Gizi (SPPG) Sungai Selayur 1 supporting Badan Gizi Nasional (BGN) operations.',
-      id: 'Antarmuka web sistem informasi manajemen untuk Satuan Pelayanan Pemenuhan Gizi (SPPG) Sungai Selayur 1 yang mendukung operasional Badan Gizi Nasional (BGN).',
+      en: 'Multi-role operations dashboard for SPPG Sungai Selayur 1 (Badan Gizi Nasional) tracking 7 operational roles, master data readiness, BGN SOP checklists, and backups.',
+      id: 'Dashboard operasional multi-peran untuk SPPG Sungai Selayur 1 (Badan Gizi Nasional) dengan pemantauan 7 peran, kesiapan data master, checklist SOP BGN, dan backup.',
     },
     screenshotSrc: '/images/showcase/makan-bergizi-gratis.png',
     liveUrl: 'https://makan-bergizi-gratis-nine.vercel.app/',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Management IS', 'Vercel'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'RBAC', 'Vercel'],
+  },
+  {
+    id: 'sim-ritel-ai',
+    code: 'WEB-05',
+    title: 'SIM Ritel AI',
+    domain: 'github.com/nemo414/Retail-SIM-with-AI-Forecasting',
+    role: { en: 'Contributor · Frontend & AI', id: 'Kontributor · Frontend & AI' },
+    subtitle: {
+      en: 'Role-based web portal (Admin & Cashier) for the AI-driven retail management system combining transaction workflows with XGBoost and Holt-Winters demand forecasting.',
+      id: 'Portal web berbasis peran (Admin & Kasir) untuk sistem manajemen ritel berbasis AI yang menggabungkan transaksi dengan forecasting permintaan XGBoost dan Holt-Winters.',
+    },
+    screenshotSrc: '/images/showcase/sim-ritel-ai.png',
+    repoUrl: 'https://github.com/nemo414/Retail-SIM-with-AI-Forecasting',
+    stack: ['Next.js', 'Python', 'XGBoost', 'Holt-Winters', 'Docker'],
+  },
+  {
+    id: 'siperla',
+    code: 'WEB-06',
+    title: 'SIPERLA FASILKOM',
+    domain: 'internal-portal // archive',
+    role: { en: 'Frontend Developer', id: 'Frontend Developer' },
+    subtitle: {
+      en: 'Internal equipment lending portal for Faculty of Computer Science, Universitas Sriwijaya with Logistics & BMN role-based sign-in and asset management workflow.',
+      id: 'Portal internal peminjaman peralatan Fakultas Ilmu Komputer Universitas Sriwijaya dengan login peran Logistik & BMN dan alur manajemen aset.',
+    },
+    screenshotSrc: '/images/showcase/siperla.png',
+    stack: ['Web Portal', 'UI/UX', 'Role Auth', 'Information Systems'],
+  },
+  {
+    id: 'kicau-flights',
+    code: 'WEB-07',
+    title: 'kicau.com',
+    domain: 'flight-booking // archive',
+    role: { en: 'Frontend Developer', id: 'Frontend Developer' },
+    subtitle: {
+      en: 'Flight search and booking web interface featuring route selection, multi-day fare comparison cards, airline filtering, and direct booking flow.',
+      id: 'Antarmuka web pencarian dan pemesanan tiket pesawat dengan pemilih rute, perbandingan harga harian, filter maskapai, dan alur pemesanan langsung.',
+    },
+    screenshotSrc: '/images/showcase/kicau.png',
+    stack: ['React', 'Tailwind CSS', 'Booking UI', 'Frontend'],
+  },
+  {
+    id: 'birthday-20th',
+    code: 'WEB-08',
+    title: 'Interactive 20th Tribute',
+    domain: 'creative-web // archive',
+    role: { en: 'Creator · Frontend', id: 'Kreator · Frontend' },
+    subtitle: {
+      en: 'Custom interactive web storytelling experience with live time-together counter, atmospheric visual composition, and smooth scroll choreography.',
+      id: 'Pengalaman web storytelling interaktif khusus dengan penghitung waktu real-time, komposisi visual atmosferik, dan animasi scroll yang halus.',
+    },
+    screenshotSrc: '/images/showcase/birthday-20th.png',
+    stack: ['Frontend', 'Interactive UI', 'Scroll Storytelling', 'CSS Motion'],
   },
 ];
+
+export const KAGGLE_HIGHLIGHT = {
+  competition: 'Kaggriculture',
+  rank: '#18',
+  medal: 'GOLD MEDAL',
+  score: '3026.3',
+  handle: 'alidzaki',
+  profileUrl: 'https://www.kaggle.com/alidzaki',
+  screenshotSrc: '/images/showcase/kaggle-kaggriculture.png',
+  summary: {
+    en: 'Placed Rank #18 (Gold Medal zone, score 3026.3) on the Kaggle Kaggriculture AI Agent competition leaderboard.',
+    id: 'Meraih peringkat #18 (zona Gold Medal, skor 3026.3) pada leaderboard kompetisi AI Agent Kaggriculture di Kaggle.',
+  },
+} as const;
 
 export const PUBLICATIONS: PublicationItem[] = [
   {
@@ -749,7 +911,7 @@ export const NODE_LABELS: Record<
     index: '03',
     short: { en: 'PROJECTS', id: 'PROYEK' },
     title: { en: 'Project Case Files', id: 'Berkas Kasus Proyek' },
-    ribbon: { en: 'CASE FILES // 06 ›', id: 'BERKAS PROYEK // 06 ›' },
+    ribbon: { en: 'CASE FILES // 08 ›', id: 'BERKAS PROYEK // 08 ›' },
     cardSubtitle: { en: 'QUANT · DS · SOFTWARE', id: 'QUANT · DS · SOFTWARE' },
   },
   research: {

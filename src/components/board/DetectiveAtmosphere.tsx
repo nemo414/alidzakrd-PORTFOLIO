@@ -1,16 +1,18 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { BOARD_H, BOARD_W, BOARD_Z } from '@/lib/cameraPath';
 import {
   createBackgroundClippingTexture,
   createCorkboardTextures,
+  createStickyBackTexture,
   createStickyNoteTexture,
   createWoodFrameTexture,
   type StickyVariant,
 } from '@/lib/textures';
+import { p5Sfx } from '@/lib/sfx';
 
 const STICKY_SPECS: {
   variant: StickyVariant;
@@ -117,9 +119,109 @@ const CONE_FRAG = /* glsl */ `
   }
 `;
 
-export function DetectiveAtmosphere() {
+function FlippableStickyNote({
+  spec,
+  frontMap,
+  backMap,
+  onAnyFlip,
+}: {
+  spec: (typeof STICKY_SPECS)[number];
+  frontMap: THREE.CanvasTexture;
+  backMap: THREE.CanvasTexture;
+  onAnyFlip: () => void;
+}) {
+  const [flipped, setFlipped] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const pivotRef = useRef<THREE.Group>(null);
+
+  useFrame((_, rawDelta) => {
+    if (!pivotRef.current) return;
+    const dt = Math.min(rawDelta, 0.05);
+    const targetRotY = flipped ? Math.PI : 0;
+    const targetZ = flipped ? 0.16 : hovered ? 0.06 : 0;
+    pivotRef.current.rotation.y = THREE.MathUtils.lerp(
+      pivotRef.current.rotation.y,
+      targetRotY,
+      1 - Math.exp(-dt * 9)
+    );
+    pivotRef.current.position.z = THREE.MathUtils.lerp(
+      pivotRef.current.position.z,
+      targetZ,
+      1 - Math.exp(-dt * 10)
+    );
+  });
+
+  const handleClick = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    p5Sfx.playClick();
+    setFlipped((v) => !v);
+    onAnyFlip();
+  };
+
+  return (
+    <group
+      position={spec.pos}
+      rotation={[0, 0, spec.rot]}
+      scale={spec.scale}
+      onClick={handleClick}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+        if (typeof document !== 'undefined') document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={(e) => {
+        e.stopPropagation();
+        setHovered(false);
+        if (typeof document !== 'undefined') document.body.style.cursor = '';
+      }}
+    >
+      <mesh position={[0.035, -0.04, -0.02]}>
+        <planeGeometry args={[0.98, 0.98]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.34} />
+      </mesh>
+
+      <group ref={pivotRef}>
+        {/* Front face */}
+        <mesh castShadow receiveShadow>
+          <planeGeometry args={[0.96, 0.96]} />
+          <meshStandardMaterial
+            map={frontMap}
+            roughness={0.9}
+            metalness={0.01}
+          />
+        </mesh>
+        {/* Back face (Secret Note) */}
+        <mesh rotation={[0, Math.PI, 0]} position={[0, 0, -0.002]}>
+          <planeGeometry args={[0.96, 0.96]} />
+          <meshStandardMaterial
+            map={backMap}
+            roughness={0.85}
+            metalness={0.04}
+          />
+        </mesh>
+      </group>
+
+      <mesh position={[0, 0.38, 0.03]}>
+        <sphereGeometry args={[0.038, 12, 10]} />
+        <meshStandardMaterial color="#d4d4d4" metalness={0.8} roughness={0.25} />
+      </mesh>
+    </group>
+  );
+}
+
+export function DetectiveAtmosphere({
+  onTriggerMachineHud,
+  onTriggerChibi,
+}: {
+  onTriggerMachineHud?: () => void;
+  onTriggerChibi?: () => void;
+}) {
   const spotTarget = useMemo(() => new THREE.Object3D(), []);
   const spotRef = useRef<THREE.SpotLight>(null);
+  const lampRef = useRef<THREE.Group>(null);
+  const [lampSwinging, setLampSwinging] = useState(false);
+  const flickerTimeRef = useRef(0);
+  const stickyClicksRef = useRef(0);
 
   const cork = useMemo(() => createCorkboardTextures(), []);
   const wood = useMemo(() => createWoodFrameTexture(), []);
@@ -127,6 +229,13 @@ export function DetectiveAtmosphere() {
     const out = {} as Record<StickyVariant, THREE.CanvasTexture>;
     for (const s of STICKY_SPECS) {
       out[s.variant] = createStickyNoteTexture(s.variant);
+    }
+    return out;
+  }, []);
+  const stickyBackTextures = useMemo(() => {
+    const out = {} as Record<StickyVariant, THREE.CanvasTexture>;
+    for (const s of STICKY_SPECS) {
+      out[s.variant] = createStickyBackTexture(s.variant);
     }
     return out;
   }, []);
@@ -148,9 +257,60 @@ export function DetectiveAtmosphere() {
       cork.bumpMap.dispose();
       wood.dispose();
       Object.values(stickyTextures).forEach((t) => t.dispose());
+      Object.values(stickyBackTextures).forEach((t) => t.dispose());
       clipTextures.forEach((t) => t.dispose());
     };
-  }, [cork, wood, stickyTextures, clipTextures]);
+  }, [cork, wood, stickyTextures, stickyBackTextures, clipTextures]);
+
+  // Easter Egg #1: Interrogation pendant lamp flicker & gentle sway
+  useFrame((state, rawDelta) => {
+    const dt = Math.min(rawDelta, 0.05);
+    const t = state.clock.elapsedTime;
+    if (flickerTimeRef.current > 0) {
+      flickerTimeRef.current = Math.max(0, flickerTimeRef.current - dt);
+    }
+
+    if (lampRef.current) {
+      const targetRotZ = lampSwinging ? Math.sin(t * 2.15) * 0.14 : 0;
+      lampRef.current.rotation.z = THREE.MathUtils.lerp(
+        lampRef.current.rotation.z,
+        targetRotZ,
+        1 - Math.exp(-dt * 6)
+      );
+    }
+
+    if (spotRef.current) {
+      const baseIntensity = lampSwinging ? 115 : 95;
+      const flicker =
+        flickerTimeRef.current > 0
+          ? Math.sin(flickerTimeRef.current * 65) > 0
+            ? 20
+            : baseIntensity
+          : baseIntensity;
+      spotRef.current.intensity = flicker;
+      const targetObj = spotRef.current.target;
+      targetObj.position.x = THREE.MathUtils.lerp(
+        targetObj.position.x,
+        lampSwinging ? Math.sin(t * 2.15) * 1.15 : 0,
+        1 - Math.exp(-dt * 6)
+      );
+    }
+  });
+
+  const handleToggleLamp = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    p5Sfx.playClick();
+    flickerTimeRef.current = 0.36;
+    setLampSwinging((v) => !v);
+  };
+
+  const handleStickyFlip = () => {
+    stickyClicksRef.current += 1;
+    if (stickyClicksRef.current === 3) {
+      stickyClicksRef.current = 0;
+      onTriggerMachineHud?.();
+    }
+  };
 
   const frameT = 0.28;
   const frameD = 0.24;
@@ -183,7 +343,18 @@ export function DetectiveAtmosphere() {
           <meshStandardMaterial map={wood} roughness={0.72} metalness={0.08} />
         </mesh>
         {/* Bottom */}
-        <mesh castShadow receiveShadow position={[0, -BOARD_H / 2 - frameT / 2, 0]}>
+        <mesh
+          castShadow
+          receiveShadow
+          position={[0, -BOARD_H / 2 - frameT / 2, 0]}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (e.point.x > 2.2) {
+              p5Sfx.playClick();
+              onTriggerChibi?.();
+            }
+          }}
+        >
           <boxGeometry args={[BOARD_W + frameT * 2, frameT, frameD]} />
           <meshStandardMaterial map={wood} roughness={0.72} metalness={0.08} />
         </mesh>
@@ -231,35 +402,31 @@ export function DetectiveAtmosphere() {
         </group>
       ))}
 
-      {/* Quant / DS / PLN / UNSRI sticky notes */}
+      {/* Interactive Flippable Sticky Notes (Easter Egg #5 + 3x triggers Machine HUD) */}
       {STICKY_SPECS.map((s) => (
-        <group
+        <FlippableStickyNote
           key={s.variant}
-          position={s.pos}
-          rotation={[0, 0, s.rot]}
-          scale={s.scale}
-        >
-          <mesh position={[0.035, -0.04, -0.02]}>
-            <planeGeometry args={[0.98, 0.98]} />
-            <meshBasicMaterial color="#000000" transparent opacity={0.34} />
-          </mesh>
-          <mesh castShadow receiveShadow>
-            <planeGeometry args={[0.96, 0.96]} />
-            <meshStandardMaterial
-              map={stickyTextures[s.variant]}
-              roughness={0.9}
-              metalness={0.01}
-            />
-          </mesh>
-          <mesh position={[0, 0.38, 0.03]}>
-            <sphereGeometry args={[0.038, 12, 10]} />
-            <meshStandardMaterial color="#d4d4d4" metalness={0.8} roughness={0.25} />
-          </mesh>
-        </group>
+          spec={s}
+          frontMap={stickyTextures[s.variant]}
+          backMap={stickyBackTextures[s.variant]}
+          onAnyFlip={handleStickyFlip}
+        />
       ))}
 
-      {/* Overhead detective pendant lamp fixture */}
-      <group position={[0, 4.35, 2.2]}>
+      {/* Overhead detective pendant lamp fixture (Clickable Easter Egg #1) */}
+      <group
+        ref={lampRef}
+        position={[0, 4.35, 2.2]}
+        onClick={handleToggleLamp}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          if (typeof document !== 'undefined') document.body.style.cursor = 'pointer';
+        }}
+        onPointerOut={(e) => {
+          e.stopPropagation();
+          if (typeof document !== 'undefined') document.body.style.cursor = '';
+        }}
+      >
         <mesh position={[0, 1.35, 0]}>
           <cylinderGeometry args={[0.03, 0.03, 2.6, 8]} />
           <meshStandardMaterial color="#1a1a1a" metalness={0.8} roughness={0.4} />

@@ -703,6 +703,56 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: 'nemolabs-trading-journal',
+    caseCode: 'FILE-10',
+    title: 'nemolabs-trading-journal',
+    subtitle: {
+      en: 'Quantitative Trading Journal, Bybit WebSocket Hub & Backtesting Suite',
+      id: 'Jurnal Trading Kuantitatif, Hub WebSocket Bybit & Suite Backtesting',
+    },
+    year: '2026',
+    featured: true,
+    featuredRank: 4,
+    domains: ['quant', 'data-science', 'software'],
+    primaryLanguage: 'Python / TS',
+    stack: ['Python', 'TypeScript', 'Bybit WS', 'Backtesting', 'Docker'],
+    repoUrl: 'https://github.com/nemo414/nemolabs-trading-journal',
+    badgeLabel: {
+      en: 'FEATURED // QUANT',
+      id: 'UNGGULAN // QUANT',
+    },
+    summary: {
+      en: 'Full-stack quantitative trading terminal and journal featuring live Bybit WebSocket sync, global market Session & Flow Map (New York, London, Tokyo, Singapore), WIB profit calendar, screener, analytics, and backtesting tools.',
+      id: 'Terminal dan jurnal trading kuantitatif full-stack dengan sinkronisasi live WebSocket Bybit, peta Session & Flow pasar global (New York, London, Tokyo, Singapore), kalender profit WIB, screener, analitik, dan backtesting.',
+    },
+    problem: {
+      en: 'Active quantitative traders often juggle fragmented spreadsheets, exchange dashboards, and standalone backtest scripts without a unified live execution and PnL review workspace.',
+      id: 'Trader kuantitatif sering harus berpindah antara spreadsheet, dashboard exchange, dan skrip backtest terpisah tanpa satu ruang kerja terpadu untuk memantau sesi live dan evaluasi PnL.',
+    },
+    architecture: {
+      en: [
+        'Python backend services paired with a TypeScript web frontend and Dockerized deployment workflow.',
+        'Real-time Bybit WebSocket feed powering live balance sync, session activity indicators, and an interactive world Session & Flow Map.',
+        'Six dedicated modules: Overview, Analytics, Journal, Tools, Screener, and Backtest alongside a daily WIB Profit Calendar.',
+      ],
+      id: [
+        'Layanan backend Python yang dipadukan dengan antarmuka web TypeScript dan konfigurasi Docker.',
+        'Koneksi live WebSocket Bybit untuk sinkronisasi saldo, indikator sesi pasar aktif, serta peta interaktif Session & Flow global.',
+        'Enam modul terintegrasi: Overview, Analytics, Journal, Tools, Screener, dan Backtest dilengkapi Kalender Profit harian (WIB).',
+      ],
+    },
+    highlights: {
+      en: [
+        'Bridges live exchange telemetry (Bybit WS) with structured post-trade journaling and backtesting.',
+        'Custom dark quant terminal UI designed for fast daily PnL and session-overlap inspection.',
+      ],
+      id: [
+        'Menghubungkan telemetri exchange real-time (Bybit WS) dengan pencatatan jurnal dan backtesting terstruktur.',
+        'Antarmuka terminal quant gelap yang dirancang khusus untuk evaluasi PnL harian dan overlap sesi pasar.',
+      ],
+    },
+  },
 ];
 
 export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
@@ -829,6 +879,20 @@ export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
     repoUrl: 'https://github.com/akira4n/code-of-the-mistery',
     isMobile: true,
     stack: ['Kotlin', 'Android', 'RPG Game', 'Gamification'],
+  },
+  {
+    id: 'nemolabs-trading-journal',
+    code: 'WEB-10',
+    title: 'Nemolabs Trading Journal',
+    domain: 'github.com/nemo414/nemolabs-trading-journal',
+    role: { en: 'Creator · Quant & Full-Stack', id: 'Kreator · Quant & Full-Stack' },
+    subtitle: {
+      en: 'Quantitative trading terminal with live Bybit WebSocket sync, global Session & Flow Map (NY, London, Tokyo, Singapore), WIB Profit Calendar, Screener, Analytics, and Backtest.',
+      id: 'Terminal trading kuantitatif dengan sinkronisasi live WebSocket Bybit, peta Session & Flow global (NY, London, Tokyo, Singapore), Kalender Profit WIB, Screener, Analytics, dan Backtest.',
+    },
+    screenshotSrc: '/images/showcase/nemolabs-trading-journal.png',
+    repoUrl: 'https://github.com/nemo414/nemolabs-trading-journal',
+    stack: ['Python', 'TypeScript', 'Bybit WS', 'Backtest', 'Docker'],
   },
 ];
 
@@ -974,7 +1038,7 @@ export const NODE_LABELS: Record<
     index: '03',
     short: { en: 'PROJECTS', id: 'PROYEK' },
     title: { en: 'Project Case Files', id: 'Berkas Kasus Proyek' },
-    ribbon: { en: 'CASE FILES // 09 ›', id: 'BERKAS PROYEK // 09 ›' },
+    ribbon: { en: 'CASE FILES // 10 ›', id: 'BERKAS PROYEK // 10 ›' },
     cardSubtitle: { en: 'QUANT · DS · SOFTWARE', id: 'QUANT · DS · SOFTWARE' },
   },
   research: {

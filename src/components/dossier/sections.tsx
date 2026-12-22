@@ -14,6 +14,7 @@ import {
 import {
   EXPERIENCES,
   IDENTITY,
+  KAGGLE_HIGHLIGHT,
   PROJECTS,
   PUBLICATIONS,
   SKILL_GROUPS,
@@ -333,17 +334,19 @@ function CaseStudyView({
               <span>{UI_COPY.projects.liveSite[locale]}</span>
             </a>
           )}
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => p5Sfx.playHover()}
-            onClick={() => p5Sfx.playClick()}
-            className="inline-flex items-center gap-2 bg-white text-black border-2 border-black px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white hover:border-white transition-colors"
-          >
-            <span>{UI_COPY.projects.viewRepo[locale]}</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => p5Sfx.playHover()}
+              onClick={() => p5Sfx.playClick()}
+              className="inline-flex items-center gap-2 bg-white text-black border-2 border-black px-5 py-2.5 p5-skew-box shadow-[4px_4px_0_#ffffff] font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white hover:border-white transition-colors"
+            >
+              <span>{UI_COPY.projects.viewRepo[locale]}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -529,19 +532,21 @@ export function ProjectsDossier({
                         {UI_COPY.projects.liveSite[locale]}
                       </a>
                     )}
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className={`font-mono text-[10px] font-bold uppercase underline underline-offset-4 ${
-                        project.featured
-                          ? 'text-black hover:text-neutral-600'
-                          : 'text-neutral-300 hover:text-white'
-                      }`}
-                    >
-                      GitHub ↗
-                    </a>
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`font-mono text-[10px] font-bold uppercase underline underline-offset-4 ${
+                          project.featured
+                            ? 'text-black hover:text-neutral-600'
+                            : 'text-neutral-300 hover:text-white'
+                        }`}
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -697,6 +702,42 @@ export function ResearchDossier({
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Kaggle Competition Highlight */}
+      <section className="bg-[#101010] border-2 border-white shadow-[6px_6px_0_#ffffff] overflow-hidden">
+        <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-white/20">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <P5Tag inverted>KAGGLE // {KAGGLE_HIGHLIGHT.competition.toUpperCase()}</P5Tag>
+              <P5Tag>{KAGGLE_HIGHLIGHT.rank} · {KAGGLE_HIGHLIGHT.medal}</P5Tag>
+              <span className="font-mono text-xs font-bold text-neutral-300">
+                SCORE {KAGGLE_HIGHLIGHT.score}
+              </span>
+            </div>
+            <p className="text-sm text-neutral-200 max-w-2xl">
+              {KAGGLE_HIGHLIGHT.summary[locale]}
+            </p>
+          </div>
+          <a
+            href={KAGGLE_HIGHLIGHT.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => p5Sfx.playHover()}
+            onClick={() => p5Sfx.playClick()}
+            className="shrink-0 inline-flex items-center gap-2 bg-white text-black px-4 py-2.5 p5-skew-box font-mono text-xs font-black uppercase tracking-[0.1em] hover:bg-black hover:text-white border-2 border-white transition-colors"
+          >
+            <span>OPEN KAGGLE ↗</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
+        <div className="bg-black">
+          <img
+            src={KAGGLE_HIGHLIGHT.screenshotSrc}
+            alt={`Kaggle ${KAGGLE_HIGHLIGHT.competition} Leaderboard Rank ${KAGGLE_HIGHLIGHT.rank}`}
+            className="w-full max-h-[280px] object-cover object-center"
+          />
         </div>
       </section>
 

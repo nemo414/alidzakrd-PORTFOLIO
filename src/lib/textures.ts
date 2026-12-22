@@ -247,9 +247,9 @@ export function createEvidenceCardTexture(
     ctx.stroke();
 
     const rows = [
-      { y: 334, tag: 'PLN UID S2JB', sub: locale === 'en' ? 'SYSTEM ANALYST INTERN' : 'MAGANG SYSTEM ANALYST' },
-      { y: 416, tag: 'UNSRI · FASILKOM', sub: locale === 'en' ? 'IS UNDERGRAD · SEM 5' : 'S1 SISTEM INFORMASI · SEM 5' },
-      { y: 498, tag: 'UEC LOGIKA UI', sub: 'BENFORD × GAME THEORY' },
+      { y: 334, tag: 'PT PLN UID S2JB', sub: locale === 'en' ? 'SYSTEM ANALYST INTERN' : 'MAGANG SYSTEM ANALYST' },
+      { y: 416, tag: 'UNIVERSITAS SRIWIJAYA', sub: locale === 'en' ? 'INFORMATION SYSTEM 24' : 'SISTEM INFORMASI 24' },
+      { y: 498, tag: 'SMAIT AL-KAHFI', sub: locale === 'en' ? 'HIGH SCHOOL' : 'SEKOLAH MENENGAH ATAS' },
     ];
     for (const r of rows) {
       ctx.fillStyle = '#ffffff';
@@ -338,7 +338,7 @@ export function createEvidenceCardTexture(
 
   // Bottom ruled metadata strip
   const footMap: Record<Exclude<NodeId, 'profile'>, { en: string; id: string }> = {
-    experience: { en: 'PLN UID S2JB · UNSRI SEM 5 · LOGIKA UI', id: 'PLN UID S2JB · UNSRI SEM 5 · LOGIKA UI' },
+    experience: { en: 'PLN · UNIV. SRIWIJAYA · AL-KAHFI', id: 'PLN · UNIV. SRIWIJAYA · AL-KAHFI' },
     projects: { en: 'HFT · BENFORD · AI RETAIL · AMM', id: 'HFT · BENFORD · AI RETAIL · AMM' },
     research: { en: '2 PUBLICATIONS · 3 SKILL TRACKS', id: '2 PUBLIKASI · 3 JALUR KEAHLIAN' },
     contact: { en: 'RECRUITERS & PROJECT INQUIRIES', id: 'REKRUTER & KOLABORASI PROYEK' },

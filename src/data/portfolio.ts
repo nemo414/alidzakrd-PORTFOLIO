@@ -181,10 +181,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     code: 'LOG-02',
     kind: 'education',
     title: {
-      en: 'B.Sc. in Information Systems (Semester 5)',
-      id: 'S1 Sistem Informasi (Semester 5)',
+      en: 'Information Systems ’24',
+      id: 'Sistem Informasi ’24',
     },
-    organization: 'Universitas Sriwijaya (UNSRI)',
+    organization: 'Universitas Sriwijaya',
     subdivision: {
       en: 'Faculty of Computer Science (FASILKOM)',
       id: 'Fakultas Ilmu Komputer (FASILKOM)',
@@ -211,38 +211,32 @@ export const EXPERIENCES: ExperienceItem[] = [
     tags: ['Information Systems', 'Databases', 'Software Architecture', 'Applied AI'],
   },
   {
-    id: 'uec-logika-ui',
+    id: 'smait-al-kahfi',
     code: 'LOG-03',
-    kind: 'competition',
+    kind: 'education',
     title: {
-      en: 'Adaptive Tax Audit Research & Simulation',
-      id: 'Riset & Simulasi Audit Pajak Adaptif',
+      en: 'High School',
+      id: 'Sekolah Menengah Atas',
     },
-    organization: 'UEC LOGIKA UI 2026',
-    subdivision: {
-      en: 'Essay Supporting Simulation Codebase',
-      id: 'Kode Simulasi Pendukung Esai',
-    },
+    organization: 'SMAIT Al-Kahfi',
     period: {
-      en: '2026',
-      id: '2026',
+      en: '2021 — 2024',
+      id: '2021 — 2024',
     },
     location: 'Indonesia',
     summary: {
-      en: 'Developed a reproducible Monte Carlo simulation engine backing the essay on integrating Benford’s Law and Game Theory in adaptive tax audits.',
-      id: 'Membangun mesin simulasi Monte Carlo yang dapat direproduksi untuk mendukung esai integrasi Hukum Benford dan Game Theory dalam audit pajak adaptif.',
+      en: 'Completed senior high school education prior to pursuing Information Systems at Universitas Sriwijaya.',
+      id: 'Menyelesaikan pendidikan sekolah menengah atas sebelum melanjutkan studi S1 Sistem Informasi di Universitas Sriwijaya.',
     },
     bullets: {
       en: [
-        'Modeled multi-period taxpayer inspection games with Bayesian belief updating under constrained audit budgets.',
-        'Built automated export pipelines generating structured CSV tables and 7 diagnostic PNG figures from a single JSON experiment snapshot.',
+        'Built strong analytical and mathematical foundations supporting university-level computer science, data science, and quantitative engineering.',
       ],
       id: [
-        'Memodelkan permainan inspeksi pajak multi-periode dengan pembaruan keyakinan Bayes di bawah batas anggaran audit.',
-        'Membangun pipeline ekspor otomatis yang menghasilkan tabel CSV dan 7 grafik diagnostik PNG dari satu snapshot JSON eksperimen.',
+        'Membangun fondasi analitis dan matematika sebagai dasar studi ilmu komputer, data science, dan rekayasa kuantitatif di perguruan tinggi.',
       ],
     },
-    tags: ['Game Theory', "Benford's Law", 'Monte Carlo', 'Bayesian Updating'],
+    tags: ['High School', 'Class of 2024'],
   },
 ];
 
@@ -665,7 +659,7 @@ export const NODE_LABELS: Record<
     short: { en: 'EXPERIENCE', id: 'PENGALAMAN' },
     title: { en: 'Experience & Education', id: 'Pengalaman & Pendidikan' },
     ribbon: { en: 'EXPERIENCE // OPEN ›', id: 'PENGALAMAN // BUKA ›' },
-    cardSubtitle: { en: 'PLN UID S2JB · UNSRI', id: 'PLN UID S2JB · UNSRI' },
+    cardSubtitle: { en: 'PLN · UNIV. SRIWIJAYA · AL-KAHFI', id: 'PLN · UNIV. SRIWIJAYA · AL-KAHFI' },
   },
   projects: {
     index: '03',

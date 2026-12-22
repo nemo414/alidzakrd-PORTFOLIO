@@ -327,13 +327,14 @@ export function createEvidenceCardTexture(
     ctx.lineWidth = 2;
     ctx.strokeRect(66, 302, 508, 232);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 26px monospace';
-    ctx.fillText('alidzaki20@gmail.com', 90, 356);
+    ctx.font = 'bold 25px monospace';
+    ctx.fillText('alidzaki20@gmail.com', 90, 344);
     ctx.fillStyle = '#d4d4d4';
-    ctx.font = '600 20px monospace';
-    ctx.fillText('IN  /in/alidzaki', 90, 416);
-    ctx.fillText('GH  github.com/nemo414', 90, 456);
-    ctx.fillText('CF  codeforces/alidzakrd', 90, 496);
+    ctx.font = '600 19px monospace';
+    ctx.fillText('IN  /in/alidzaki', 90, 396);
+    ctx.fillText('GH  github.com/nemo414', 90, 432);
+    ctx.fillText('CF  codeforces/alidzakrd', 90, 468);
+    ctx.fillText('KG  kaggle.com/alidzaki', 90, 504);
   }
 
   // Bottom ruled metadata strip

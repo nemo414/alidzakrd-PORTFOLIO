@@ -28,6 +28,7 @@ export interface ProjectItem {
   primaryLanguage: string;
   stack: string[];
   repoUrl: string;
+  liveUrl?: string;
   summary: LocalizedText;
   problem: LocalizedText;
   architecture: {
@@ -39,6 +40,16 @@ export interface ProjectItem {
     id: string[];
   };
   badgeLabel: LocalizedText;
+}
+
+export interface WebsiteShowcaseItem {
+  id: string;
+  title: string;
+  subtitle: LocalizedText;
+  screenshotSrc: string;
+  liveUrl: string;
+  repoUrl?: string;
+  stack: string[];
 }
 
 export interface ExperienceItem {
@@ -67,6 +78,9 @@ export interface PublicationItem {
   roleNote: LocalizedText;
   summary: LocalizedText;
   stack: string[];
+  doi?: string;
+  doiUrl?: string;
+  pdfUrl?: string;
   relatedProjectSlug?: string;
 }
 
@@ -82,18 +96,20 @@ export const IDENTITY = {
   shortName: 'Ali Dzaki',
   handle: 'nemo414',
   codeforcesHandle: 'alidzakrd',
+  kaggleHandle: '',
   email: 'alidzaki20@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/alidzaki',
   githubUrl: 'https://github.com/nemo414',
   codeforcesUrl: 'https://codeforces.com/profile/alidzakrd',
+  kaggleUrl: '',
   location: 'Palembang, Indonesia',
   roles: {
-    en: 'Software Developer · Data Science · Quant Developer',
-    id: 'Software Developer · Data Science · Quant Developer',
+    en: 'Software Engineer · System Analyst · Data Analyst',
+    id: 'Software Engineer · System Analyst · Data Analyst',
   },
   institution: {
-    en: 'Information Systems (Semester 5), Faculty of Computer Science, Universitas Sriwijaya (UNSRI)',
-    id: 'Sistem Informasi (Semester 5), Fakultas Ilmu Komputer, Universitas Sriwijaya (UNSRI)',
+    en: 'Information Systems, Faculty of Computer Science, Universitas Sriwijaya',
+    id: 'Sistem Informasi, Fakultas Ilmu Komputer, Universitas Sriwijaya',
   },
   availability: {
     en: 'Open for Internships, Full-Time & Select Projects',
@@ -101,13 +117,13 @@ export const IDENTITY = {
   },
   bio: {
     en: [
-      'Information Systems undergraduate at Universitas Sriwijaya working at the intersection of deterministic software engineering, applied data science, and quantitative systems.',
-      'I enjoy building systems where mathematical models meet clean engineering — from low-latency limit order books in Go and Monte Carlo Bayesian simulations to AI-assisted forecasting information systems.',
-      'Currently gaining hands-on industry experience as a System Analyst Intern at PT PLN (Persero) UID S2JB Palembang inside the Distribution System Planning subdivision.',
+      'Information Systems undergraduate at Universitas Sriwijaya focused on software engineering, system analysis, and data analytics.',
+      'I build structured applications and analytical tools, ranging from full-stack web information systems and statistical forecasting models to low-latency matching engines in Go.',
+      'Currently working as a System Analyst Intern at PT PLN (Persero) UID S2JB Palembang in the Distribution System Planning subdivision.',
     ],
     id: [
-      'Mahasiswa Sistem Informasi Universitas Sriwijaya yang bergerak di persimpangan rekayasa perangkat lunak deterministik, data science terapan, dan sistem kuantitatif.',
-      'Saya senang membangun sistem tempat model matematika bertemu rekayasa yang rapi — mulai dari limit order book berlatensi rendah dengan Go dan simulasi Bayesian Monte Carlo hingga sistem informasi forecasting berbasis AI.',
+      'Mahasiswa Sistem Informasi Universitas Sriwijaya dengan fokus di bidang software engineering, system analysis, dan data analytics.',
+      'Saya membangun aplikasi dan sistem analitik yang terstruktur, mulai dari sistem informasi web full-stack dan model forecasting statistik hingga matching engine berlatensi rendah dengan Go.',
       'Saat ini sedang menjalani magang sebagai System Analyst di PT PLN (Persero) UID S2JB Palembang pada Divisi Distribusi, Subdivisi Rencana Sistem Distribusi.',
     ],
   },
@@ -122,10 +138,10 @@ export const IDENTITY = {
     },
     {
       code: '02',
-      title: { en: 'Data Science & ML', id: 'Data Science & ML' },
+      title: { en: 'System & Data Analysis', id: 'System & Data Analysis' },
       desc: {
-        en: 'Demand forecasting (XGBoost, Holt-Winters), Bayesian inference, statistical diagnostics, and computer vision HUDs.',
-        id: 'Forecasting permintaan (XGBoost, Holt-Winters), inferensi Bayesian, diagnostik statistik, dan computer vision HUD.',
+        en: 'System requirement specifications, data-flow modeling, demand forecasting (XGBoost, Holt-Winters), and statistical diagnostics.',
+        id: 'Spesifikasi kebutuhan sistem, pemodelan alur data, forecasting permintaan (XGBoost, Holt-Winters), dan diagnostik statistik.',
       },
     },
     {
@@ -150,8 +166,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     organization: 'PT PLN (Persero) UID S2JB Palembang',
     subdivision: {
-      en: 'Distribution Division — Distribution System Planning Subdivision',
-      id: 'Divisi Distribusi — Subdivisi Rencana Sistem Distribusi',
+      en: 'Distribution Division, Distribution System Planning Subdivision',
+      id: 'Divisi Distribusi, Subdivisi Rencana Sistem Distribusi',
     },
     period: {
       en: 'Current · Active Internship',
@@ -190,8 +206,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       id: 'Fakultas Ilmu Komputer (FASILKOM)',
     },
     period: {
-      en: '2024 — Present · Semester 5',
-      id: '2024 — Sekarang · Semester 5',
+      en: '2024 - Present',
+      id: '2024 - Sekarang',
     },
     location: 'Palembang, Indonesia',
     summary: {
@@ -220,8 +236,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     organization: 'SMAIT Al-Kahfi',
     period: {
-      en: '2021 — 2024',
-      id: '2021 — 2024',
+      en: '2021 - 2024',
+      id: '2021 - 2024',
     },
     location: 'Indonesia',
     summary: {
@@ -542,6 +558,8 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [];
+
 export const PUBLICATIONS: PublicationItem[] = [
   {
     id: 'simtek-2026',
@@ -559,6 +577,8 @@ export const PUBLICATIONS: PublicationItem[] = [
       id: 'Mengintegrasikan manajemen transaksi toko retail dengan model forecasting permintaan berbasis AI (XGBoost dan Holt-Winters) untuk rekomendasi pemesanan stok.',
     },
     stack: ['XGBoost', 'Holt-Winters', 'Time-Series', 'Information Systems'],
+    doi: '10.51876/simtek.v11i2.1897',
+    doiUrl: 'https://doi.org/10.51876/simtek.v11i2.1897',
     relatedProjectSlug: 'Retail-SIM-with-AI-Forecasting',
   },
   {
@@ -577,6 +597,8 @@ export const PUBLICATIONS: PublicationItem[] = [
       id: 'Sistem informasi web full-stack untuk UMKM laundry menggunakan Next.js, TypeScript, dan MySQL, di-deploy ke Vercel dengan integrasi CI/CD GitHub.',
     },
     stack: ['Next.js', 'TypeScript', 'MySQL', 'Vercel CI/CD', 'Waterfall'],
+    doi: '10.23969/infomatek.v28i1.36729',
+    doiUrl: 'https://doi.org/10.23969/infomatek.v28i1.36729',
   },
 ];
 
@@ -652,7 +674,7 @@ export const NODE_LABELS: Record<
     short: { en: 'PROFILE', id: 'PROFIL' },
     title: { en: 'Subject Profile', id: 'Profil Subjek' },
     ribbon: { en: 'SUBJECT // OPEN PROFILE ›', id: 'SUBJEK // BUKA PROFIL ›' },
-    cardSubtitle: { en: 'ALI DZAKI · UNSRI', id: 'ALI DZAKI · UNSRI' },
+    cardSubtitle: { en: 'ALI DZAKI · PALEMBANG', id: 'ALI DZAKI · PALEMBANG' },
   },
   experience: {
     index: '02',
@@ -736,6 +758,8 @@ export const UI_COPY = {
     architecture: { en: 'ARCHITECTURE & DESIGN', id: 'ARSITEKTUR & DESAIN' },
     highlights: { en: 'KEY HIGHLIGHTS', id: 'SOROTAN UTAMA' },
     viewRepo: { en: 'VIEW ON GITHUB ↗', id: 'LIHAT DI GITHUB ↗' },
+    liveSite: { en: 'LIVE SITE ↗', id: 'BUKA WEBSITE ↗' },
+    showcaseHeading: { en: 'DEPLOYED WEBSITE SHOWCASE', id: 'SHOWCASE WEBSITE TERDEPLOY' },
   },
   research: {
     heading: { en: 'RESEARCH & SKILLS', id: 'RISET & KEAHLIAN' },
@@ -749,13 +773,15 @@ export const UI_COPY = {
     },
     cpCta: { en: 'OPEN CODEFORCES ↗', id: 'BUKA CODEFORCES ↗' },
     openRelated: { en: 'LINKED REPO ›', id: 'REPO TERKAIT ›' },
+    openDoi: { en: 'DOI ↗', id: 'DOI ↗' },
+    downloadPdf: { en: 'DOWNLOAD PDF', id: 'UNDUH PDF' },
   },
   contact: {
     heading: { en: 'MAKE CONTACT', id: 'HUBUNGI SAYA' },
     sub: { en: 'DIRECT DISPATCH // OPEN CHANNEL', id: 'SALURAN LANGSUNG // TERBUKA' },
     intro: {
-      en: 'Available for software engineering, data science, and quantitative developer internships, full-time roles, and select technical collaborations.',
-      id: 'Terbuka untuk peluang magang, full-time, dan kolaborasi proyek di bidang software engineering, data science, maupun quantitative development.',
+      en: 'Available for software engineering, system analyst, data analyst, and quantitative developer internships, full-time roles, and select technical collaborations.',
+      id: 'Terbuka untuk peluang magang, full-time, dan kolaborasi proyek di bidang software engineering, system analyst, data analyst, maupun quantitative development.',
     },
     copyEmail: { en: 'COPY EMAIL', id: 'SALIN EMAIL' },
     copied: { en: 'COPIED!', id: 'TERSALIN!' },
@@ -784,8 +810,8 @@ export const UI_COPY = {
       id: 'Mohon lengkapi nama, email valid, dan pesan singkat Anda.',
     },
     networkFallback: {
-      en: 'Endpoint unavailable — switched to pre-filled email draft.',
-      id: 'Endpoint tidak tersedia — dialihkan ke draf email otomatis.',
+      en: 'Endpoint unavailable, switched to pre-filled email draft.',
+      id: 'Endpoint tidak tersedia, dialihkan ke draf email otomatis.',
     },
     channels: { en: 'DIRECT CHANNELS', id: 'TAUTAN LANGSUNG' },
   },

@@ -413,25 +413,24 @@ export function DetectiveAtmosphere({
         />
       ))}
 
-      {/* Overhead detective pendant lamp fixture (Clickable Easter Egg #1) */}
-      <group
-        ref={lampRef}
-        position={[0, 4.35, 2.2]}
-        onClick={handleToggleLamp}
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          if (typeof document !== 'undefined') document.body.style.cursor = 'pointer';
-        }}
-        onPointerOut={(e) => {
-          e.stopPropagation();
-          if (typeof document !== 'undefined') document.body.style.cursor = '';
-        }}
-      >
+      {/* Overhead detective pendant lamp fixture (Clickable Easter Egg #1 on shade/bulb only) */}
+      <group ref={lampRef} position={[0, 4.35, 2.2]}>
         <mesh position={[0, 1.35, 0]}>
           <cylinderGeometry args={[0.03, 0.03, 2.6, 8]} />
           <meshStandardMaterial color="#1a1a1a" metalness={0.8} roughness={0.4} />
         </mesh>
-        <mesh rotation={[0.35, 0, 0]}>
+        <mesh
+          rotation={[0.35, 0, 0]}
+          onClick={handleToggleLamp}
+          onPointerOver={(e) => {
+            e.stopPropagation();
+            if (typeof document !== 'undefined') document.body.style.cursor = 'pointer';
+          }}
+          onPointerOut={(e) => {
+            e.stopPropagation();
+            if (typeof document !== 'undefined') document.body.style.cursor = '';
+          }}
+        >
           <coneGeometry args={[0.62, 0.42, 24, 1, true]} />
           <meshStandardMaterial
             color="#222222"
@@ -440,12 +439,27 @@ export function DetectiveAtmosphere({
             side={THREE.DoubleSide}
           />
         </mesh>
-        <mesh position={[0, -0.08, -0.02]}>
+        <mesh
+          position={[0, -0.08, -0.02]}
+          onClick={handleToggleLamp}
+          onPointerOver={(e) => {
+            e.stopPropagation();
+            if (typeof document !== 'undefined') document.body.style.cursor = 'pointer';
+          }}
+          onPointerOut={(e) => {
+            e.stopPropagation();
+            if (typeof document !== 'undefined') document.body.style.cursor = '';
+          }}
+        >
           <sphereGeometry args={[0.12, 14, 12]} />
           <meshBasicMaterial color="#ffebd1" />
         </mesh>
-        {/* Soft volumetric light cone */}
-        <mesh position={[0, -2.55, -1.05]} rotation={[0.34, 0, 0]}>
+        {/* Soft volumetric light cone (raycast disabled so clicks pass through to board) */}
+        <mesh
+          position={[0, -2.55, -1.05]}
+          rotation={[0.34, 0, 0]}
+          raycast={() => null}
+        >
           <coneGeometry args={[4.4, 5.8, 32, 1, true]} />
           <shaderMaterial
             vertexShader={CONE_VERT}

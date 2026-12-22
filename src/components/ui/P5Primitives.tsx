@@ -211,12 +211,12 @@ export function P5PortraitFrame({
     >
       <div className="w-full h-full bg-white p-1.5 p5-trapezoid">
         <div className="relative w-full h-full overflow-hidden p5-trapezoid bg-gradient-to-b from-[#f3f3f3] to-[#dadada]">
-          {/* Layer 0: Default Anonymous Persona 5 Monochrome */}
-          <div className="absolute inset-0 flex items-center justify-center p-3">
+          {/* Layer 0: Default Persona 5 Portrait */}
+          <div className="absolute inset-0 bg-[#3a3a3a]">
             <img
               src="/images/anon-p5-mono.png"
-              alt="Anonymous Persona 5 silhouette"
-              className="w-full h-full object-contain select-none"
+              alt="Default Persona 5 portrait"
+              className="w-full h-full object-cover object-top select-none"
             />
           </div>
 

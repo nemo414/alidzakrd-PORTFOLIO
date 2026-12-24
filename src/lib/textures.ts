@@ -288,7 +288,7 @@ export function createEvidenceCardTexture(
     ctx.fillRect(66, 496, 508, 44);
     ctx.fillStyle = '#000000';
     ctx.font = 'bold 20px monospace';
-    ctx.fillText('10 CASES · 10 VISUAL FILES · QUANT/WEB', 74, 518);
+    ctx.fillText('11 CASES · 11 VISUAL FILES · QUANT/WEB', 74, 518);
   } else if (nodeId === 'research') {
     // Academic paper cards & Benford histogram
     ctx.fillStyle = '#ffffff';

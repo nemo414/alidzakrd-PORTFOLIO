@@ -753,6 +753,54 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: 'loftin',
+    caseCode: 'FILE-11',
+    title: 'Loftin',
+    subtitle: {
+      en: 'Interactive 3D Cozy Study Room & Focus Productivity Web App',
+      id: 'Ruang Belajar 3D Interaktif & Aplikasi Fokus Produktivitas',
+    },
+    year: '2026',
+    featured: true,
+    featuredRank: 5,
+    domains: ['software'],
+    primaryLanguage: 'TypeScript',
+    stack: ['Next.js', 'Three.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://loftin-ten.vercel.app/',
+    badgeLabel: {
+      en: 'FEATURED // 3D WEB',
+      id: 'UNGGULAN // WEB 3D',
+    },
+    summary: {
+      en: 'Immersive 3D virtual study room web application combining a customizable desk environment and day/night lighting with four structured focus techniques: Pomodoro, Flowtime, Feynman, and Active Recall.',
+      id: 'Aplikasi web ruang belajar virtual 3D interaktif yang memadukan lingkungan meja belajar dengan pencahayaan siang/malam serta empat metode fokus terstruktur: Pomodoro, Flowtime, Feynman, dan Active Recall.',
+    },
+    problem: {
+      en: 'Plain countdown timers often fail to create a calm deep-work atmosphere; pairing study timers with an interactive 3D workspace makes lock-in sessions more engaging and sustainable.',
+      id: 'Timer belajar biasa sering terasa membosankan untuk deep work; memadukan metode fokus dengan ruang kerja 3D interaktif membuat sesi belajar lebih nyaman dan konsisten.',
+    },
+    architecture: {
+      en: [
+        'Interactive 3D loft room scene with dynamic Day/Night lighting modes, multi-camera angles, ambient sound controls, task panel, and avatar customization.',
+        'Built-in multi-mode focus engine supporting Pomodoro (25/5, 50/10), Flowtime, Feynman, and Active Recall workflows.',
+      ],
+      id: [
+        'Ruang belajar 3D interaktif dengan mode pencahayaan Siang/Malam, sudut kamera fleksibel, kontrol suara ambient, panel tugas, dan kustomisasi avatar.',
+        'Mesin fokus multi-mode bawaan yang mendukung alur kerja Pomodoro (25/5, 50/10), Flowtime, Feynman, dan Active Recall.',
+      ],
+    },
+    highlights: {
+      en: [
+        'Live deployed 3D web productivity app hosted on Vercel.',
+        'Blends real-time 3D scene rendering with clean minimal HUD controls.',
+      ],
+      id: [
+        'Aplikasi produktivitas web 3D yang sudah live di Vercel.',
+        'Memadukan rendering 3D real-time dengan kontrol HUD yang bersih dan intuitif.',
+      ],
+    },
+  },
 ];
 
 export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
@@ -893,6 +941,20 @@ export const WEB_SHOWCASE: WebsiteShowcaseItem[] = [
     screenshotSrc: '/images/showcase/nemolabs-trading-journal.webp',
     repoUrl: 'https://github.com/nemo414/nemolabs-trading-journal',
     stack: ['Python', 'TypeScript', 'Bybit WS', 'Backtest', 'Docker'],
+  },
+  {
+    id: 'loftin',
+    code: 'WEB-11',
+    title: 'Loftin',
+    domain: 'loftin-ten.vercel.app',
+    role: { en: 'Creator · 3D & Full-Stack', id: 'Kreator · 3D & Full-Stack' },
+    subtitle: {
+      en: 'Interactive 3D cozy study room web app featuring Day/Night lighting, customizable workspace, ambient audio, and 4 study modes (Pomodoro, Flowtime, Feynman, Active Recall).',
+      id: 'Aplikasi web ruang belajar 3D interaktif dengan mode pencahayaan Siang/Malam, kustomisasi ruang, suara ambient, dan 4 mode fokus (Pomodoro, Flowtime, Feynman, Active Recall).',
+    },
+    screenshotSrc: '/images/showcase/loftin.webp',
+    liveUrl: 'https://loftin-ten.vercel.app/',
+    stack: ['Next.js', 'Three.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
   },
 ];
 
@@ -1038,7 +1100,7 @@ export const NODE_LABELS: Record<
     index: '03',
     short: { en: 'PROJECTS', id: 'PROYEK' },
     title: { en: 'Project Case Files', id: 'Berkas Kasus Proyek' },
-    ribbon: { en: 'CASE FILES // 10 ›', id: 'BERKAS PROYEK // 10 ›' },
+    ribbon: { en: 'CASE FILES // 11 ›', id: 'BERKAS PROYEK // 11 ›' },
     cardSubtitle: { en: 'QUANT · DS · SOFTWARE', id: 'QUANT · DS · SOFTWARE' },
   },
   research: {
